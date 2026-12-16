@@ -41,13 +41,24 @@ The branch must be named `main`. Once GitHub is connected, publish from Base44 r
 | `src/bridge.js` | Connects the app to Base44: AI calls and feedback. |
 | `base44/functions/apolloAI` | Runs every AI feature (meal photos, label and menu scans, meal ideas, weight coach, weekly review) on Claude Opus 5.5 via Base44's `InvokeLLM`. |
 | `base44/functions/submitFeedback` | Saves tester feedback. |
+| `base44/functions/trackEvents` | Anonymous usage events and crash reports. |
+| `base44/functions/cloudBackup` | Private backup of each tester's data, keyed by a hash of their backup code. |
 | `base44/entities/BetaFeedback` | Tester reports. Read them in the dashboard under **Data → BetaFeedback**. |
+| `base44/entities/TesterEvent` | What testers do: app_open, onboarding_done, tab, workout_done, run_saved, meal_logged, weigh_in, ai, feedback_sent, install, cloud_restore, error. |
+| `base44/entities/CloudBackup` | Backups. Only the function can read them. |
+| `public/` | App icon and install manifest (Add to Home Screen opens full screen). |
+| `scripts/sync-app.py` | Rebuilds `index.html` from a standalone app file. |
 | `base44/entities/Workout, RunLog, MealLog, WeighIn, TrainingProfile` | Ready for accounts and sync (phase 2). The app doesn't write to them yet. |
 | `base44/config.jsonc` | App name, visibility, build settings. |
 
 ## How it works today
 
-- **Training data stays on each tester's phone** (browser storage). No account needed.
+- **Training data lives on each tester's phone** and is **backed up automatically** (15 s after
+  changes) under an anonymous 32-character backup code. You → Cloud backup shows the code; a new
+  phone can restore it from the first onboarding screen ("Have a backup code?").
+- **Usage events and crashes** are sent anonymously in batches, so you can see what testers do.
+- **Install:** on iPhone, Home shows "Add Apollo to your Home Screen". Installed, it opens full
+  screen, and Safari won't clear its storage after 7 days without a visit.
 - **AI features** go through the `apolloAI` backend function. Photos are uploaded to private
   storage with a 10-minute link, then sent to the model. Uses Base44 integration credits.
 - **Feedback** from You → Send feedback lands in the `BetaFeedback` table.

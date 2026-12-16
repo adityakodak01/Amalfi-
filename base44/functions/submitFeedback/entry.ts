@@ -22,6 +22,7 @@ Deno.serve(async (req) => {
       screen: clip(body?.screen, 40),
       report: clip(body?.report, 8000),
       tester,
+      tester_id: /^[a-f0-9]{32}$/.test(String(body?.tid)) ? String(body.tid).slice(0, 8) : "",
       user_agent: clip(req.headers.get("user-agent"), 300),
       status: "new",
     });

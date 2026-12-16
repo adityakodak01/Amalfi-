@@ -9,6 +9,7 @@
     "screen": { "type": "string", "description": "Tab the tester was on" },
     "report": { "type": "string", "description": "Full report: plan settings, counts, recent errors" },
     "tester": { "type": "string", "description": "Tester email if signed in" },
+    "tester_id": { "type": "string", "description": "Anonymous tester id (matches TesterEvent.tester)" },
     "user_agent": { "type": "string", "description": "Device and browser" },
     "status": { "type": "string", "enum": ["new", "triaged", "fixed", "wontfix"], "default": "new" }
   },

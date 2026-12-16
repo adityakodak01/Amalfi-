@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#2a0a0d">
+<meta name="theme-color" content="#f1e6d6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#170708" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Apollo Method</title>
@@ -108,7 +109,8 @@ details.rec summary .more{font-size:12px;font-weight:700;color:var(--red);white-
 .seg{display:flex;gap:6px}
 .seg button{flex:1;border:0;background:var(--soft);border-radius:14px;padding:12px 4px;font-size:14px;font-weight:700;min-height:46px}
 .seg button.on{background:var(--ink);color:var(--card)}
-input[type=text],select{width:100%;font:inherit;font-size:18px;font-weight:700;background:var(--soft);color:var(--ink);border:0;border-radius:14px;padding:12px;min-height:48px;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+input[type=text],select{width:100%;font:inherit;font-size:18px;font-weight:700;background:var(--soft);color:var(--ink);border:0;border-radius:14px;padding:12px;min-height:48px;-webkit-appearance:none;appearance:none}
+select{padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
 .fl{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:0 0 6px 2px}
 input[type=number],input[type=date]{width:100%;font:inherit;font-size:18px;font-weight:700;background:var(--soft);color:var(--ink);border:0;border-radius:14px;padding:12px;min-height:48px}
 input[type=range]{width:100%;accent-color:var(--red)}
@@ -213,6 +215,11 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
 .mb i{display:block;width:100%;border-radius:6px;background:linear-gradient(#b02a30,#5a1f26)}
 .mb.dl i{background:repeating-linear-gradient(45deg,#3a3550,#3a3550 4px,#2a2740 4px,#2a2740 8px);border:1.5px dashed #8b7fe0}.mb.nx i{background:#33363a}
 </style>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Apollo">
+<meta name="mobile-web-app-capable" content="yes">
 </head>
 <body>
 <main class="app" id="app"></main>
@@ -256,7 +263,27 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
   var P={days:4,runs:2,goal:'bal',exp:'mid',mins:60,bw:180,rg:'fit',rx:'some',eq:'gym'},S={runs:[],sess:[],meals:[],demo:false},V='home',LG=null,RT='easy';
   try{var sv=JSON.parse(localStorage.getItem(KEY));if(sv){P=sv.P||P;S=sv.S||S;}}catch(e){}
   S.meals=S.meals||[];S.chk=S.chk||{};S.wts=S.wts||[];S.ov=S.ov||{};P.bw=P.bw||180;P.sex=P.sex||'m';P.age=P.age||28;P.ht=P.ht||70;P.rg=P.rg||'fit';P.rx=P.rx||'some';P.eq=P.eq||'gym';
-  function save(){try{localStorage.setItem(KEY,JSON.stringify({P:P,S:S}));}catch(e){}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({P:P,S:S}));}catch(e){}try{trackDiff();cloudSoon();}catch(e){}}
+  /* ---------- tester id, usage events, cloud backup (active only when a backend bridge is present) ---------- */
+  var TID=(function(){var k='apollo-tid',v=null;try{v=localStorage.getItem(k);}catch(e){}if(!v||!/^[a-f0-9]{32}$/.test(v)){var a=new Uint8Array(16);try{crypto.getRandomValues(a);}catch(e){for(var i=0;i<16;i++)a[i]=Math.random()*256|0;}v=Array.prototype.map.call(a,function(x){return ('0'+x.toString(16)).slice(-2);}).join('');try{localStorage.setItem(k,v);}catch(e){}}return v;})();
+  var TC=null;
+  function setTid(v){TID=v;try{localStorage.setItem('apollo-tid',v);}catch(e){}}
+  function track(e,p){try{if(window.APOLLO_TRACK)window.APOLLO_TRACK(TID,e,p||{},typeof V!=='undefined'?V:'');}catch(x){}}
+  function tcounts(){return{l:(S.sess||[]).filter(function(x){return x.id!=='lifttest';}).length,r:(S.runs||[]).length,m:(S.meals||[]).length,w:(S.wts||[]).length};}
+  function trackDiff(){var c=tcounts();if(!TC){TC=c;return;}if(S.demo){TC=c;return;}
+    if(c.l>TC.l){var ls=S.sess[S.sess.length-1]||{};track('workout_done',{sets:(ls.sets||[]).length,mins:ls.dur||0,name:String(ls.name||'').slice(0,40)});}
+    if(c.r>TC.r){var lr=S.runs[S.runs.length-1]||{};track('run_saved',{mi:+(lr.mi||0).toFixed(2),src:lr.src||'manual',type:lr.type||''});}
+    if(c.m>TC.m){var lm=S.meals[S.meals.length-1]||{};track('meal_logged',{src:lm.src||'manual',n:c.m-TC.m});}
+    if(c.w>TC.w)track('weigh_in',{});TC=c;}
+  var CLT=null,CLAST=0,CERR='';
+  function cloudSoon(){if(!window.APOLLO_SYNC||S.demo)return;clearTimeout(CLT);CLT=setTimeout(cloudNow,15000);}
+  function cloudNow(){clearTimeout(CLT);CLT=null;if(!window.APOLLO_SYNC||S.demo||!P.ok)return Promise.resolve();var d=JSON.stringify({P:P,S:S});if(d.length>1800000)return Promise.resolve();
+    return window.APOLLO_SYNC.save(TID,d).then(function(){CLAST=Date.now();CERR='';},function(){CERR='Backup failed. Will retry.';});}
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&CLT)cloudNow();});
+  function ago(ts){var m=Math.round((Date.now()-ts)/60000);return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago';}
+  function codeFmt(t){return String(t).toUpperCase().match(/.{1,4}/g).join('-');}
+  TC=tcounts();
+  window.APOLLO_READY=function(){try{track('app_open',{standalone:!!(window.navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)),units:P.u||'lb',onboarded:!!P.ok,v:'0.9'});if(P.ok)cloudSoon();if(!OB)render();}catch(e){}};
   var now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime(),ti=(now.getDay()+6)%7,mon=t0-ti*DAY;
   function wkOf(ts){return Math.floor((ts-mon)/(7*DAY));}
   function dayOf(ts){return Math.floor((ts-mon)/DAY);}
@@ -475,7 +502,7 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
     return head(phaseTxt(),g)+
     '<section class="hero"><div class="stats"><button class="stat" data-v="run" aria-label="Weekly miles, open Run"><span class="k">Weekly miles</span><div class="v"><b>'+mi[7].toFixed(1)+'</b><u>mi</u></div><div class="d">'+(goal?'of '+goal+' mi':'No runs planned')+'</div>'+spark(mi)+'</button>'+
     '<button class="stat" data-v="lift" aria-label="Strength ratio, open Lift"><span class="k">Strength ratio</span><div class="v"><b>'+(cur===null?'\u2014':cur.toFixed(2))+'</b><u>\u00d7 BW</u></div><div class="d">'+(cur===null?'Log a push, pull or legs lift':(function(){var L=lvlOf(cur),b4=st[3]!==null?st[3]:st.filter(function(v){return v!==null;})[0],ch=b4!==undefined&&b4!==null&&b4!==cur?(cur>b4?'+':'−')+Math.abs(cur-b4).toFixed(2)+' in 4 wks':'';return L.n+(ch?' · '+ch.replace(' in 4 wks',''):'');})())+'</div>'+spark(st)+'</button></div></section>'+
-    '<section class="card today">'+card+'</section>'+gsCard()+missedCard(w)+weekReview()+fuelCard()+readyCard(w,x)+
+    '<section class="card today">'+card+'</section>'+instCard()+gsCard()+missedCard(w)+weekReview()+fuelCard()+readyCard(w,x)+
     '<section class="card"><div class="sec-h"><h3>Your week</h3><span>'+(sk>1?sk+'-week streak':'✓ = logged')+'</span></div>'+tl(w,0)+adh(w)+'</section>'+
     '<section class="card chart"><div class="sec-h"><h3>Strength vs miles</h3><span>8 weeks</span></div>'+chart()+'<div class="lg"><span><i style="background:var(--rose)"></i>Miles per week</span><span><i style="background:var(--red)"></i>Strength ratio (\u00d7 bodyweight)</span></div></section>';
   }
@@ -544,7 +571,7 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
     if(t.id==='re')Q('reff').textContent=t.value;});
   document.addEventListener('click',function(e){
     var t=e.target.closest('button');if(!t)return;var a=t.dataset.act;
-    if(t.dataset.v){V=t.dataset.v;render();window.scrollTo(0,0);enterAnim();return;}
+    if(t.dataset.v){V=t.dataset.v;render();window.scrollTo(0,0);enterAnim();track('tab',{v:V});return;}
     if(t.dataset.k){var v=t.dataset.val;P[t.dataset.k]=/^\d+$/.test(v)?+v:v;save();qs();render();if(t.dataset.k==='u'){Q('ulb').className=isKg()?'':'on';Q('ukg').className=isKg()?'on':'';Q('bw').value=dispBW(P.bw);}return;}
     if(!a)return;
     if(a==='profile'){qs();Q('psheet').hidden=false;}
@@ -597,7 +624,8 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
   function convText(t){return t.replace(/(\d[\d,]*(?:\.\d+)?)(\s?)lb\b/g,function(m,n,sp){var v=parseFloat(n.replace(/,/g,''))*KG;v=v>=20?Math.round(v*2)/2:Math.round(v*10)/10;return v.toLocaleString()+sp+'kg';}).replace(/\(lb\)/g,'(kg)').replace(/\(LB\)/g,'(KG)').replace(/\(45 kg bar\)/g,'(20 kg bar)');}
   (function(){var fix=function(n){var t=n.nodeValue,u=convText(t);if(u!==t)n.nodeValue=u;},walk=function(n){if(n.nodeType===3){fix(n);return;}if(n.nodeType!==1)return;var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT),x;while((x=w.nextNode()))fix(x);};
     try{new MutationObserver(function(ms){if(!isKg())return;ms.forEach(function(m){if(m.type==='characterData')fix(m.target);else m.addedNodes.forEach(walk);});}).observe(document.body,{childList:true,subtree:true,characterData:true});}catch(e){}})();
-  var ERRS=[];window.addEventListener('error',function(e){ERRS.push(String(e.message||'error').slice(0,120));if(ERRS.length>5)ERRS.shift();});
+  var ERRS=[];var ERRN=0;window.addEventListener('unhandledrejection',function(e){var m=String(e.reason&&e.reason.message||e.reason||'rejection').slice(0,160);if(ERRN++<10)track('error',{msg:m,kind:'promise'});});
+  window.addEventListener('error',function(e){ERRS.push(String(e.message||'error').slice(0,120));if(ERRS.length>5)ERRS.shift();if(ERRN++<10)track('error',{msg:String(e.message||'error').slice(0,160),src:String(e.filename||'').split('/').pop().slice(0,40)+':'+(e.lineno||0)});});
   function toast(m){var e=document.createElement('div');e.className='toast';e.textContent=m;document.body.appendChild(e);setTimeout(function(){e.remove();},3200);}
   function hav(a,b){var R=6371000,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)*Math.sin(dn/2);return 2*R*Math.asin(Math.sqrt(x));}
   function rpath(pts,w,h,pad){
@@ -892,7 +920,7 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
     else if(a==='bft'){BF.t=t.dataset.t;document.querySelectorAll('[data-act="bft"]').forEach(function(b){b.className=b===t?'on':'';});}
     else if(a==='bfcopy'){var tx=(Q('bftx')||{}).value||'';if(!tx.trim()){toast('Write a sentence or two first.');return;}var rep='Apollo beta feedback\nType: '+BF.t+'\nScreen: '+V+'\nDate: '+new Date().toISOString().slice(0,16)+'\nDevice: '+navigator.userAgent.slice(0,140)+'\nPlan: '+P.days+' lifts, '+P.runs+' runs, '+(P.cut?'leaner':P.goal)+', '+P.exp+', '+(P.eq||'gym')+', '+(P.split||'default split')+', '+(P.dup===0?'linear':'DUP')+', units '+(P.u||'lb')+'\nLogged: '+S.sess.length+' workouts, '+S.runs.length+' runs, '+S.meals.length+' meals\nRecent errors: '+(ERRS.length?ERRS.join(' | '):'none')+'\n\n'+tx.trim();
       S.fbk=(S.fbk||[]).concat([{ts:Date.now(),t:BF.t,x:tx.trim().slice(0,2000)}]).slice(-30);save();
-      if(window.APOLLO_FEEDBACK){t.disabled=true;window.APOLLO_FEEDBACK({type:BF.t,message:tx.trim().slice(0,4000),screen:V,report:rep.slice(0,8000)}).then(function(){toast('Sent. Thank you.');Q('bftx').value='';Q('msheet').hidden=true;},function(){t.disabled=false;try{navigator.clipboard.writeText(rep);toast('Couldn\u2019t send. Copied instead.');}catch(e){Q('bfout').hidden=false;Q('bfout').value=rep;}});return;}
+      if(window.APOLLO_FEEDBACK){t.disabled=true;window.APOLLO_FEEDBACK({type:BF.t,message:tx.trim().slice(0,4000),screen:V,report:rep.slice(0,8000),tid:TID}).then(function(){track('feedback_sent',{type:BF.t});toast('Sent. Thank you.');Q('bftx').value='';Q('msheet').hidden=true;},function(){t.disabled=false;try{navigator.clipboard.writeText(rep);toast('Couldn\u2019t send. Copied instead.');}catch(e){Q('bfout').hidden=false;Q('bfout').value=rep;}});return;}
       try{navigator.clipboard.writeText(rep).then(function(){toast('Copied. Paste it in the tester chat or an email.');Q('bftx').value='';},function(){Q('bfout').hidden=false;Q('bfout').value=rep;toast('Copy the text below.');});}catch(e){Q('bfout').hidden=false;Q('bfout').value=rep;}}
     else if(a==='mmore'){MS={mode:'more'};Q('mbody').innerHTML='<h3>Log a meal</h3>'+[['mlabel','Scan a label','Exact values from a Nutrition Facts panel'],['mdesc','Describe or say it','Type or speak what you ate'],['mmanual','Quick add','Enter calories and macros'],['mmenu','Scan a menu','Best picks for what you have left today'],['mideas','What should I eat?','Meal ideas that fit your remaining macros']].map(function(o){return '<button class="lrow" data-act="'+o[0]+'"><span><b>'+o[1]+'</b><small style="display:block;color:var(--muted);font-size:12px;margin-top:2px">'+o[2]+'</small></span><span class="chev"></span></button>';}).join('')+'<button class="link" data-act="mclose">Close</button>';Q('msheet').hidden=false;}
     else if(a==='mmenu'){if(MS&&MS.mode==='more'){Q('msheet').hidden=true;MS=null;}LBL=2;Q('mphoto').click();}
@@ -1053,7 +1081,7 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
     if(a==='obpick'){var v=t.dataset.ov;P[t.dataset.ok]=/^\d+$/.test(v)?+v:v;OB.i++;obRender();}
     else if(a==='obnext'){P.bw=Math.round(Math.min(400,Math.max(80,(isKg()?(+Q('obw').value||0)/KG:+Q('obw').value)||180)));OB.i=obList().length+1;obRender();}
     else if(a==='obback'){OB.i=Math.max(0,OB.i-1);obRender();}
-    else if(a==='obdone'){obPlan();P.ok=1;P.start=mon;P.okTs=Date.now();save();Q('ob').hidden=true;OB=null;render();window.scrollTo(0,0);}
+    else if(a==='obdone'){obPlan();P.ok=1;P.start=mon;P.okTs=Date.now();save();track('onboarding_done',{skipped:1,days:P.days,runs:P.runs});Q('ob').hidden=true;OB=null;render();window.scrollTo(0,0);}
     else if(a==='restskip'){stopRest();}
     else if(a==='lgdone'){Q('lgr').hidden=true;LG=null;render();}
     else if(a==='shareweek'){var tx=ADH;if(navigator.share){navigator.share({text:tx}).catch(function(){});}else{try{navigator.clipboard.writeText(tx).then(function(){toast('Week summary copied.');});}catch(er){toast('Sharing isn\u2019t available in this browser.');}}}
@@ -1388,7 +1416,7 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
   async function aiProvider(){if(window.APOLLO_AI)return window.APOLLO_AI;return window.claude?await window.claude.use('sample'):null;}
   function consentView(){
     Q('ob').innerHTML='<div class="in"><span class="eyebrow muted" style="padding-top:8px">Before you start</span><h1 style="font-size:30px">Train smart, stay safe</h1>'+
-    '<div class="card ys">'+[['Not medical advice','Plans and estimates can be wrong'],['Check with a doctor','If you have a condition or are pregnant'],['Stop if something feels wrong','Chest pain, dizziness or sharp pain'],['Private by default','Your data stays on this device']].map(function(r){return '<div class="yi" style="display:block;padding:10px 0"><b>'+r[0]+'</b><small style="display:block;color:var(--muted);font-size:13px;margin-top:2px">'+r[1]+'</small></div>';}).join('')+'</div>'+
+    '<div class="card ys">'+[['Not medical advice','Plans and estimates can be wrong'],['Check with a doctor','If you have a condition or are pregnant'],['Stop if something feels wrong','Chest pain, dizziness or sharp pain'],['Private by default','No account. Nothing sold, no ads']].map(function(r){return '<div class="yi" style="display:block;padding:10px 0"><b>'+r[0]+'</b><small style="display:block;color:var(--muted);font-size:13px;margin-top:2px">'+r[1]+'</small></div>';}).join('')+'</div>'+
     '<button class="btn red w" data-act="consent">I understand and agree</button></div>';
   }
   function aiSheet(){
@@ -1438,22 +1466,29 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
     '</section>'+
     '<section class="card ys"><h3>Data &amp; help</h3>'+
       yrb('bfopen','Send feedback','Bug, confusion or idea')+
-      yrb('csv','Export CSV')+yrb('backup','Back up')+yrb('restore','Restore')+
+      (window.APOLLO_SYNC?yrb('cloud','Cloud backup',CLAST?ago(CLAST):'On'):'')+
+      yrb('csv','Export CSV')+yrb('backup',window.APOLLO_SYNC?'Save backup file':'Back up')+yrb('restore',window.APOLLO_SYNC?'Restore from file':'Restore')+
       yrb('demo',S.demo?'Hide sample history':'Show sample history')+
       yrb('privacy','Privacy &amp; safety')+
       yrb('delask','Delete all data','',1)+
     '</section>'+
     '<p class="muted" style="font-size:12px;text-align:center;line-height:1.5;padding:4px 8px 8px">Not medical advice. Stop if you feel chest pain or dizziness.<br>Apollo Method prototype · v0.9</p>';
   }
+  var BIP=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();BIP=e;if(V==='home')render();});
+  function isStandalone(){return !!(window.navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));}
+  function instCard(){if(!window.APOLLO_BACKEND||isStandalone()||P.instHide||!P.ok)return '';var ios=/iPhone|iPad|iPod/.test(navigator.userAgent);if(!ios&&!BIP)return '';
+    return '<section class="card yrow"><div><h3>Add Apollo to your Home Screen</h3><small>'+(ios?'Tap Share <span aria-hidden="true">\u2191</span>, then Add to Home Screen':'Opens full screen and keeps your data safe')+'</small></div>'+(BIP?'<button class="pf" data-act="instgo">Install</button>':'<button class="dots" data-act="insthide" aria-label="Hide">\u2715</button>')+'</section>';}
   function yr(l,c){return '<div class="yi"><b>'+l+'</b>'+c+'</div>';}
   function yrb(a,l,v,red){return '<button class="yi yb" data-act="'+a+'"'+(red?' style="color:var(--red)"':'')+'><b>'+l+'</b><span>'+(v||'')+'<i>›</i></span></button>';}
   function sw(a,on,l){return '<button class="sw'+(on?' on':'')+(JT===a?' jt':'')+'" role="switch" aria-checked="'+on+'" aria-label="'+l+'" data-act="'+a+'"><i></i></button>';}
   function seg2(a,firstOn,x,y){return '<span class="s2'+(JT===a?' jt':'')+'"><button'+(firstOn?' class="on"':' data-act="'+a+'"')+'>'+x+'</button><button'+(!firstOn?' class="on"':' data-act="'+a+'"')+'>'+y+'</button></span>';}
+  function cloudSheet(){lsheet('<h3>Cloud backup</h3><p class="sub">'+(CLAST?'Backed up '+ago(CLAST):CERR||'Backs up automatically')+'</p><div class="ms"><b>Your backup code</b><small style="font-family:ui-monospace,Menlo,monospace;font-size:14px;color:var(--ink);letter-spacing:.02em">'+codeFmt(TID)+'</small></div><div class="two" style="margin-top:10px"><button class="btn ink" data-act="cloudcopy">Copy code</button><button class="btn ink" data-act="cloudnow">Back up now</button></div><div class="q" style="margin-top:16px"><span class="eyebrow muted">Restore on this device</span><input type="text" id="cldin" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-…"></div><button class="btn red w" style="margin-top:10px" data-act="cloudrestore">Restore</button>');}
   function lsheet(h){var m=Q('mbody');m.className='sh';m.innerHTML=h+'<button class="link" data-act="mclose" style="display:block">Close</button>';Q('msheet').hidden=false;MS=null;}
 
   function delSheet(){Q('mbody').innerHTML='<h3>Delete all data?</h3><p class="sub">Everything on this device is removed. This can\u2019t be undone.</p><button class="btn red w" style="margin-top:12px" data-act="delgo">Delete everything</button><button class="link" data-act="mclose">Cancel</button>';Q('msheet').hidden=false;MS=null;}
   function wipe(){
     try{localStorage.removeItem(KEY);}catch(e){}
+    try{if(window.APOLLO_SYNC)window.APOLLO_SYNC.del(TID);}catch(e){}clearTimeout(CLT);CLAST=0;try{localStorage.removeItem('apollo-tid');}catch(e){}var na=new Uint8Array(16);try{crypto.getRandomValues(na);}catch(e){}setTid(Array.prototype.map.call(na,function(x){return ('0'+x.toString(16)).slice(-2);}).join(''));
     P={days:4,runs:2,goal:'bal',exp:'mid',mins:60,bw:180,rg:'fit',rx:'some',eq:'gym',start:mon};
     S={runs:[],sess:[],meals:[],chk:{},wts:[],ov:{},demo:false};
     Q('msheet').hidden=true;MS=null;LG=null;TR=null;OB={i:0};consentView();Q('ob').hidden=false;V='home';render();
@@ -1467,8 +1502,16 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
     else if(a==='unittog'){P.u=isKg()?'lb':'kg';save();render();toast('Weights now in '+(isKg()?'kilograms':'pounds')+'.');}
     else if(a==='rmenu'){var dm=t.dataset.demo==='1',id=t.dataset.id;lsheet('<h3>Run</h3><button class="opt" data-act="sharerun" data-id="'+id+'" data-x="1">Share</button>'+(dm?'':'<button class="opt" style="margin-top:8px" data-act="redit" data-id="'+id+'">Edit</button><button class="opt" style="margin-top:8px;color:var(--red)" data-act="delrun" data-id="'+id+'" data-x="1">Delete</button>'));}
     else if(a==='mmenu2'){var id2=t.dataset.id;lsheet('<h3>Meal</h3><button class="opt" data-act="mfav" data-id="'+id2+'" data-x="1">'+(t.dataset.fv==='1'?'Remove from saved':'Save meal')+'</button><button class="opt" style="margin-top:8px;color:var(--red)" data-act="mdel" data-id="'+id2+'" data-x="1">Delete</button>');}
+    else if(a==='insthide'){P.instHide=1;save();render();}
+    else if(a==='instgo'){if(BIP){BIP.prompt();BIP.userChoice.then(function(c){track('install',{outcome:c&&c.outcome});BIP=null;render();});}}
+    else if(a==='cloud'){cloudSheet();}
+    else if(a==='cloudnow'){var bt=t;bt.disabled=true;cloudNow().then(function(){cloudSheet();toast(CERR||'Backed up.');});}
+    else if(a==='cloudcopy'){try{navigator.clipboard.writeText(codeFmt(TID));toast('Code copied.');}catch(e){}}
+    else if(a==='cloudrestore'){var raw=(Q('cldin').value||'').toLowerCase().replace(/[^a-f0-9]/g,'');if(!/^[a-f0-9]{32}$/.test(raw)){toast('Enter the 32-character code.');return;}t.disabled=true;
+      window.APOLLO_SYNC.load(raw).then(function(d){var o=null;try{o=JSON.parse(d);}catch(e){}if(!o||!o.P||!o.S||!Array.isArray(o.S.runs)||!Array.isArray(o.S.sess)){t.disabled=false;toast('No backup found for that code.');return;}
+        P=o.P;S=o.S;S.meals=S.meals||[];S.chk=S.chk||{};S.wts=S.wts||[];S.ov=S.ov||{};setTid(raw);TC=null;LG=null;try{localStorage.setItem(KEY,JSON.stringify({P:P,S:S}));}catch(e){}track('cloud_restore',{});Q('msheet').hidden=true;if(OB){Q('ob').hidden=true;OB=null;}render();toast('Restored.');},function(){t.disabled=false;toast('Couldn\u2019t reach the backup. Try again.');});}
     else if(a==='bfopen'){lsheet('<h3>Send feedback</h3><p class="sub">We add your screen and device. No meals, weights or names.</p><div class="seg" style="margin-top:10px">'+['Bug','Confusing','Idea'].map(function(x){return '<button data-act="bft" data-t="'+x+'" class="'+(BF.t===x?'on':'')+'">'+x+'</button>';}).join('')+'</div><textarea id="bftx" style="margin-top:10px" placeholder="What happened, and what did you expect?"></textarea><button class="btn ink w" style="margin-top:10px" data-act="bfcopy">'+(window.APOLLO_FEEDBACK?'Send':'Copy feedback report')+'</button><textarea id="bfout" hidden readonly style="margin-top:10px;font-size:12px"></textarea>');}
-    else if(a==='privacy'){lsheet('<h3>Privacy &amp; safety</h3><div class="ms"><b>Your data</b><small>Saved only on this device. No account, nothing sold, no ads. Meal photos aren’t kept. GPS is used only during a run.</small></div><div class="ms"><b>AI features</b><small>Photo calories, scans, weight coaching and weekly reviews use Claude Opus 5.5 by Anthropic. Only what a feature needs is sent, and you’re asked first.</small></div><div class="ms"><b>How targets work</b><small>Calories start from the Mifflin-St Jeor equation, plus your goal and that day\u2019s training. Once Apollo learns your maintenance from weigh-ins and logs, it adjusts daily. Protein 0.9\u20131 g per lb.</small></div><div class="ms"><b>Safety</b><small>General fitness guidance, not medical advice. Targets and macros are estimates. Stop and get help for chest pain, dizziness, fainting or sharp pain. Check with a doctor first if you have a health condition or are pregnant.</small></div>');}
+    else if(a==='privacy'){lsheet('<h3>Privacy &amp; safety</h3><div class="ms"><b>Your data</b><small>'+(window.APOLLO_SYNC?'Saved on this device and backed up privately under your backup code. Only that code restores it.':'Saved only on this device.')+' No account, nothing sold, no ads. Meal photos aren’t kept. GPS is used only during a run.</small></div><div class="ms"><b>AI features</b><small>Photo calories, scans, weight coaching and weekly reviews use Claude Opus 5.5 by Anthropic. Only what a feature needs is sent, and you’re asked first.</small></div><div class="ms"><b>How targets work</b><small>Calories start from the Mifflin-St Jeor equation, plus your goal and that day\u2019s training. Once Apollo learns your maintenance from weigh-ins and logs, it adjusts daily. Protein 0.9\u20131 g per lb.</small></div><div class="ms"><b>Safety</b><small>General fitness guidance, not medical advice. Targets and macros are estimates. Stop and get help for chest pain, dizziness, fainting or sharp pain. Check with a doctor first if you have a health condition or are pregnant.</small></div>');}
     else if(a==='hxtog'){P.hx=P.hx===0?1:0;save();render();if(P.hx)HX('ok');}
     else if(a==='aitoggle'){if(P.ai){delete P.ai;save();render();toast('AI features are off.');}else needAI(null);}
     else if(a==='coach'){coach();}
@@ -1571,7 +1614,7 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
       '<div class="card"><div class="sec-h"><h3>Daily nutrition</h3></div><div class="mini"><div><small>Calories</small><b>'+T2.k+'</b></div><div><small>Protein</small><b>'+T2.p+'g</b></div><div><small>Carbs</small><b>'+T2.c+'g</b></div></div></div>';
       foot='Start training';
     }
-    h+='<div class="obf"><button class="nxt" data-act="ob2next"'+(ok?'':' disabled')+'>'+foot+'</button>'+(k!=='reveal'?'<button class="link" data-act="obdone" style="display:block;margin:4px auto 0;color:var(--muted)">Skip and use defaults</button>':'')+'</div></div>';
+    h+='<div class="obf"><button class="nxt" data-act="ob2next"'+(ok?'':' disabled')+'>'+foot+'</button>'+(k!=='reveal'?'<button class="link" data-act="obdone" style="display:block;margin:4px auto 0;color:var(--muted)">Skip and use defaults</button>'+(window.APOLLO_SYNC&&OB&&OB.i===0?'<button class="link" data-act="cloud" style="display:block;margin:0 auto;color:var(--muted)">Have a backup code?</button>':'')+'':'')+'</div></div>';
     Q('ob').innerHTML=h;Q('ob').scrollTop=sc;
   }
   document.addEventListener('input',function(e){var t=e.target;if(!t.dataset||!t.dataset.lt||!OB)return;OB.lt=OB.lt||{};var n=t.dataset.lt,v=OB.lt[n]=OB.lt[n]||{};v[t.dataset.f]=t.dataset.f==='w'?inW(t.value):(+t.value||0);var o=Q('lte-'+n.replace(/ /g,''));if(o)o.textContent=v.w>0&&v.r>0?'Estimated max: '+Math.round(v.w*(1+Math.min(v.r,12)/30))+' lb':'';});
@@ -1588,7 +1631,7 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
       if(k==='pace'){setDate(OB.date||'');if(String(OB.time||'').trim()){if(!setRace(OB.rtd||'5k',parseT(OB.time)))toast('That time looks off, so I skipped it.');}else{delete P.fk;delete P.rts;}var es0=parseT(OB.ep||'');if(es0>=300&&es0<=1200)P.ep=es0;else delete P.ep;}
       if(k==='test'){var ls=[];Object.keys(OB.lt||{}).forEach(function(n){var v=OB.lt[n];if(v.w>0&&v.r>0)ls.push({ex:n,w:Math.min(1200,v.w),r:Math.min(12,Math.max(1,Math.round(v.r)))});});S.sess=S.sess.filter(function(x){return x.id!=='lifttest';});if(ls.length)S.sess.push({id:'lifttest',ts:Date.now()-60000,name:'Starting strength test',sets:ls});}
       if(k==='me'||k==='reveal')obPlan();
-      if(k==='reveal'){P.ok=1;P.start=mon;P.okTs=Date.now();save();Q('ob').hidden=true;OB=null;render();window.scrollTo(0,0);}
+      if(k==='reveal'){P.ok=1;P.start=mon;P.okTs=Date.now();save();track('onboarding_done',{days:P.days,runs:P.runs,foc:P.foc||'',aim:P.aim||'',rg:P.rg||'',exp:P.exp||'',rx:P.rx||'',eq:P.eq||'gym',mins:P.mins||0,lift_test:sess().some(function(x){return x.id==='lifttest';})?1:0,paces:(P.fk||P.ep)?1:0,units:P.u||'lb'});Q('ob').hidden=true;OB=null;render();window.scrollTo(0,0);}
       else{OB.i++;obRender();}
     }
   });

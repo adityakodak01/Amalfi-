@@ -1,0 +1,16 @@
+{
+  "name": "TesterEvent",
+  "type": "object",
+  "title": "Tester event",
+  "description": "Anonymous usage events from beta testers. Written only by the trackEvents function.",
+  "properties": {
+    "tester": { "type": "string", "description": "First 8 characters of the anonymous tester id" },
+    "event": { "type": "string", "description": "app_open, onboarding_done, tab, workout_done, run_saved, meal_logged, weigh_in, ai, feedback_sent, install, cloud_restore, error" },
+    "screen": { "type": "string" },
+    "props": { "type": "object", "description": "Event details" },
+    "at": { "type": "string", "format": "date-time" },
+    "user_agent": { "type": "string" }
+  },
+  "required": ["event"],
+  "rls": { "create": false, "read": false, "update": false, "delete": false }
+}

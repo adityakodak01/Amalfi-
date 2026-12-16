@@ -1,0 +1,14 @@
+{
+  "name": "CloudBackup",
+  "type": "object",
+  "title": "Cloud backup",
+  "description": "One private backup per tester device, keyed by a hash of their backup code. Written only by the cloudBackup function.",
+  "properties": {
+    "key": { "type": "string", "description": "SHA-256 of the backup code" },
+    "data": { "type": "string", "description": "The app's saved data (JSON)" },
+    "bytes": { "type": "number" },
+    "saved_at": { "type": "string", "format": "date-time" }
+  },
+  "required": ["key", "data"],
+  "rls": { "create": false, "read": false, "update": false, "delete": false }
+}
