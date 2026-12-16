@@ -362,7 +362,9 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
     placeRuns(w);
     if(!WKO){applyOv(w);applyNF(w);}
     w.forEach(function(x,i){if(x.lift){x.lift.di=i;x.lift.rs=x.run?x.run.t:'';x.lift.rn=i<6&&w[i+1].run?w[i+1].run.t:'';x.lift.rp=i>0&&w[i-1].run?w[i-1].run.t:'';}});
-    if(w[6].run&&w[5].lift&&w[5].lift.L){w[6].run.z2=1;adj='Saturday is a leg day, so Sunday\u2019s long run is set to Zone 2.';}
+    var LK=P.runLock&&P.runLock.sig===runSig();
+    if(LK){if(w[6].run&&P.runLock.z2){w[6].run.z2=1;adj='Sunday\u2019s long run stays easy (Zone 2).';}else if(w[6].run&&w[5].lift&&w[5].lift.L)adj='Saturday is a leg day before Sunday\u2019s long run. Take it easy if your legs feel heavy.';}
+    else if(w[6].run&&w[5].lift&&w[5].lift.L){w[6].run.z2=1;adj='Saturday is a leg day, so Sunday\u2019s long run is set to Zone 2.';}
     return{w:w,adj:adj};
   }
   function ld(x){var s=0;if(x.lift&&x.lift.L)s+=3;if(x.run)s+=x.run.z2?2:{long:3,tempo:2.5,easy:1.5}[x.run.t];return Math.min(s,4);}
@@ -1347,6 +1349,7 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
   function runDetail(r){var w=runPlan(r);return w.st.map(function(x){return x.k+': '+x.d+(x.sp?' ('+x.sp+')':'');}).join('\n');}
   function cue(t){return String(t).split(/\.\s+/).filter(function(z){return /\d/.test(z);}).join('. ').replace(/\.$/,'');}
   function stepsHTML(r,dark){var w=runPlan(r);return '<ol class="wst'+(dark?' dk2':'')+'">'+w.st.map(function(x){return '<li><b>'+esc(x.k)+'</b><span>'+esc(x.d)+'</span>'+(x.sp&&(dark?cue(x.sp):x.sp)?'<small>'+esc(dark?cue(x.sp):x.sp)+'</small>':'')+'</li>';}).join('')+'</ol><p class="wtot">About '+Math.round(w.tot/60)+' min total'+(w.est===2?' · estimated':w.est===1?' · estimated':'')+'</p>'+(dark&&!w.est?'':'<button class="link" data-act="fkset" style="display:block;'+(dark?'color:#fff':'')+'">'+(w.est?'Add your times for exact paces':'Edit paces')+'</button>');}
+  function runSig(){return [P.runs,P.rg||'fit',P.rx||'some'].join('|');}
   function placeRuns(w){
     var n=P.runs;if(!n)return;var g=P.rg||'fit',rx=P.rx||'some',wk=weekNum(),st=STR[n].map(function(x){return{t:x[0],s:x[1]};});
     function bump(t,d){for(var i=0;i<st.length;i++)if(st[i].t===t){st[i].s=Math.max(.08,st[i].s+d);return;}}
@@ -1362,7 +1365,9 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
     function score(d,t){var l=w[d].lift,y=w[d-1]&&w[d-1].lift,s=0,hard=t==='speed'||t==='tempo'||t==='hills';if(used[d])s+=1000;if(l)s+=l.L?100:10;if(y&&y.L)s+=5;if(d===5)s+=4;
       if(hard){[d-1,d+1].forEach(function(k){var u=used[k];if(u&&(u.t==='speed'||u.t==='tempo'||u.t==='hills'))s+=20;});if(l&&l.L)s+=50;}return s;}
     var list=[];['long','speed','hills','tempo','walkrun','easy','recovery'].forEach(function(t){st.forEach(function(x){if(x.t===t)list.push(x);});});
-    list.forEach(function(x){var best=6,bs=1e9,d;if(x.t!=='long'){for(d=0;d<7;d++){var v=score(d,x.t);if(v<bs){bs=v;best=d;}}}used[best]=x;w[best].run={t:x.t,mi:x.mi};});
+    var RL=P.runLock&&P.runLock.sig===runSig()&&P.runLock.days&&P.runLock.days.length===list.length?P.runLock.days:null;
+    list.forEach(function(x,li){var best=6,bs=1e9,d;if(RL){best=RL[li];}else if(x.t!=='long'){for(d=0;d<7;d++){var v=score(d,x.t);if(v<bs){bs=v;best=d;}}}used[best]=x;w[best].run={t:x.t,mi:x.mi};});
+    w._order=list.map(function(x){for(var d=0;d<7;d++)if(used[d]===x)return d;return 6;});
     var fe=true;w.forEach(function(y){if(y.run&&y.run.t==='easy'&&fe){y.run.str=1;fe=false;}});
     w.forEach(function(y){if(y.run)y.run.d=runDetail(y.run);});
   }
@@ -1612,7 +1617,7 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
 
   /* ---------- Short combined onboarding (lifting + running) ---------- */
   SPL[0]={d:[],s:[]};SPL[2]={d:[1,4],s:[s_('Full Body A','fullA',1,'FB'),s_('Full Body B','fullB',1,'FB')]};
-  function obPlan(){delete P.focus;if(P.aim==='str'&&(P.days===3||P.days===6))P.split='dup'+P.days;else delete P.split;if(P.aim==='lean'){P.goal='size';P.dup=0;P.cut=1;}else if(P.aim==='str'){P.goal='str';P.dup=1;delete P.cut;}LG=null;S.draft=null;}
+  function obPlan(){delete P.focus;delete P.runLock;if(P.aim==='str'&&(P.days===3||P.days===6))P.split='dup'+P.days;else delete P.split;if(P.aim==='lean'){P.goal='size';P.dup=0;P.cut=1;}else if(P.aim==='str'){P.goal='str';P.dup=1;delete P.cut;}LG=null;S.draft=null;}
   function obSteps(){var a=['foc','sched','goal','exp'];if(P.days>0&&(P.eq||'gym')==='gym')a.push('test');if(P.runs>0)a.push('pace');a.push('me','reveal');return a;}
   function secSeg(title,k,opts,note){return '<div class="osec"><h3>'+title+'</h3><div class="seg" style="flex-wrap:wrap">'+opts.map(function(o){return '<button data-act="ob2set" data-pk="'+k+'" data-pv="'+o[0]+'" class="'+(String(P[k])===String(o[0])?'on':'')+'">'+o[1]+'</button>';}).join('')+'</div>'+(note?'<p class="muted" style="font-size:13px;line-height:1.4;margin-top:8px">'+note+'</p>':'')+'</div>';}
   function obRender(keep){
@@ -1769,8 +1774,17 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
     var a=TPLS.map(function(t,i){return{t:t,i:i};}).filter(function(o){var t=o.t;return (!q||(t.n+' '+t.c+' '+SX[t.k].s.map(function(x){return x[0];}).join(' ')).toLowerCase().indexOf(q)>-1)&&(TQ.c==='All'||t.c===TQ.c)&&(!TQD||t.d===TQD);});
     return '<p class="muted" style="font-size:12px;margin:10px 2px 0">'+a.length+' template'+(a.length===1?'':'s')+'</p>'+(a.length?a.slice(0,60).map(function(o){var t=o.t,on=P.days===t.d&&ck===t.k&&(t.f||'')===(P.focus||''),ss=SX[t.k].s.map(function(x){return x[0];});return '<button class="lrow" data-act="tpl" data-i="'+o.i+'"><span><small class="cat">'+esc(t.c.toUpperCase())+'</small><b>'+esc(t.n)+'</b><small style="display:block;color:var(--muted);font-size:12px;margin-top:3px;line-height:1.35">'+esc(ss.join(' · '))+(t.f?'. Extra sets for '+esc(t.f.toLowerCase())+'.':'')+'</small><span style="display:block;margin-top:6px"><span class="tg">'+t.d+'/WEEK</span><span class="tg">'+t.lv.toUpperCase()+'</span>'+(on?'<span class="tg" style="background:var(--red);color:#fff">ACTIVE</span>':'')+'</span></span><span class="chev"></span></button>';}).join('')+(a.length>60?'<p class="muted" style="padding:12px 4px;font-size:13px">Showing 60. Search or filter to see the rest.</p>':''):'<p class="muted" style="padding:12px 4px">No templates match.</p>');
   }
+  function tplSheet(i){var tp=TPLS[i],cur=curSplit(),on=tp.k===(cur||'')&&(tp.f||'')===(P.focus||''),ss=SX[tp.k].s.map(function(x){return x[0];}),inprog=LG&&LG.ex&&LG.ex.some(function(e){return e.sets.some(function(z){return z.d;});});
+    var curName=cur&&SXN[cur]?SXN[cur]+(P.focus?' · '+P.focus.toLowerCase()+' focus':''):P.days+'-day plan';
+    var m=Q('mbody');m.className='sh';MS=null;Q('msheet').hidden=false;m.innerHTML=('<span class="eyebrow muted">'+esc(tp.c)+'</span><h3 style="font-size:24px;margin-top:2px">'+esc(tp.n)+'</h3>'+
+      '<div class="ms"><b>'+tp.d+' lifting days a week</b><small>'+ss.map(esc).join(' · ')+(tp.f?'. Extra sets for '+esc(tp.f.toLowerCase())+'.':'')+'</small></div>'+
+      '<div class="ms"><b>What changes</b><small>Your lifting sessions only. Weights, records and history carry over.</small></div>'+
+      (P.runs?'<div class="ms"><b>What stays the same</b><small>Your '+P.runs+' run'+(P.runs===1?'':'s')+', their days, distances and paces.</small></div>':'')+
+      (inprog?'<div class="note" style="margin-top:10px">You have a workout in progress. Switching clears its logged sets.</div>':'')+
+      (on?'<button class="btn ink w" style="margin-top:14px" disabled>Current template</button>':'<p class="sub" style="margin-top:12px">Currently: '+esc(curName)+'</p><button class="btn red w" style="margin-top:10px" data-act="tplgo" data-i="'+i+'">Switch lifting template</button>')+
+      '<button class="btn ink w" style="margin-top:8px" data-act="mclose">Keep current</button>');}
   function tplView(){
-    return '<div style="margin-top:12px"><h2 style="font-size:26px">Templates</h2><p class="muted" style="font-size:13px;line-height:1.4;margin-top:4px">Your progress carries over.</p><input type="text" id="tqq" placeholder="Search" value="'+esc(TQ.q)+'" style="margin-top:10px" aria-label="Search templates"><div class="seg hs" style="margin-top:8px">'+[[0,'Any days'],[2,'2 days'],[3,'3 days'],[4,'4 days'],[5,'5 days'],[6,'6 days']].map(function(o){return '<button data-act="tqd" data-d="'+o[0]+'" class="'+(TQD===o[0]?'on':'')+'">'+o[1]+'</button>';}).join('')+'</div><div class="seg hs" style="margin-top:8px">'+[['All','All'],['Full body','Full body'],['Upper / lower','Upper / lower'],['Push pull legs','Push pull legs'],['Body part','Body part'],['Lower focus','Lower focus'],['Strength DUP','Strength DUP'],['Specialization','Specialization']].map(function(o){return '<button data-act="tqc" data-c="'+o[0]+'" class="'+(TQ.c===o[0]?'on':'')+'">'+o[1]+'</button>';}).join('')+'</div></div><div id="tpl">'+tplHTML()+'</div>';
+    return '<div style="margin-top:12px"><h2 class="brand" style="font-size:30px;font-weight:500">Templates</h2><p class="muted" style="font-size:13px;line-height:1.4;margin-top:4px">Your progress carries over.</p><input type="text" id="tqq" placeholder="Search" value="'+esc(TQ.q)+'" style="margin-top:10px" aria-label="Search templates"><div class="seg hs" style="margin-top:8px">'+[[0,'Any days'],[2,'2 days'],[3,'3 days'],[4,'4 days'],[5,'5 days'],[6,'6 days']].map(function(o){return '<button data-act="tqd" data-d="'+o[0]+'" class="'+(TQD===o[0]?'on':'')+'">'+o[1]+'</button>';}).join('')+'</div><div class="seg hs" style="margin-top:8px">'+[['All','All'],['Full body','Full body'],['Upper / lower','Upper / lower'],['Push pull legs','Push pull legs'],['Body part','Body part'],['Lower focus','Lower focus'],['Strength DUP','Strength DUP'],['Specialization','Specialization']].map(function(o){return '<button data-act="tqc" data-c="'+o[0]+'" class="'+(TQ.c===o[0]?'on':'')+'">'+o[1]+'</button>';}).join('')+'</div></div><div id="tpl">'+tplHTML()+'</div>';
   }
   function exListHTML(){
     var q=EX.q.toLowerCase(),a=ALLEX.filter(function(x){return (!q||x.n.toLowerCase().indexOf(q)>-1)&&(EX.g==='All'||x.g===EX.g)&&(EX.e==='All'||x.q===EX.e);});
@@ -1826,7 +1840,13 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
     else if(a==='exe'){EX.e=t.dataset.g;render();}
     else if(a==='tqc'){TQ.c=t.dataset.c;render();}
     else if(a==='tqd'){TQD=+t.dataset.d;render();}
-    else if(a==='tpl'){var tp=TPLS[+t.dataset.i];if(!tp)return;P.days=tp.d;P.split=tp.k;if(tp.f)P.focus=tp.f;else delete P.focus;LG=null;S.draft=null;save();LV='workout';render();window.scrollTo(0,0);toast('Plan switched to '+tp.n+'.');}
+    else if(a==='tpl'){var tp=TPLS[+t.dataset.i];if(!tp)return;tplSheet(+t.dataset.i);}
+    else if(a==='tplgo'){var tp2=TPLS[+t.dataset.i];if(!tp2)return;
+      var w0=build().w,ord=w0._order||[];if(P.runs&&ord.length)P.runLock={sig:runSig(),days:ord.slice(),z2:w0[6].run&&w0[6].run.z2?1:0};
+      var before=JSON.stringify(build().w.map(function(y){return y.run?[y.run.t,y.run.mi]:0;}));
+      P.days=tp2.d;P.split=tp2.k;if(tp2.f)P.focus=tp2.f;else delete P.focus;LG=null;S.draft=null;save();
+      var after=JSON.stringify(build().w.map(function(y){return y.run?[y.run.t,y.run.mi]:0;}));
+      Q('msheet').hidden=true;LV='workout';render();window.scrollTo(0,0);toast('Lifting switched to '+tp2.n.split(' · ')[0].split(',')[0]+'.'+(before===after?' Runs unchanged.':''));}
     else if(a==='calwk'){var el=Q('wkweek');if(el)el.scrollIntoView({behavior:'smooth'});}
     else if(a==='hmenu'){hMenu();}
     else if(a==='setmenu'){setMenu(ei,si);}
