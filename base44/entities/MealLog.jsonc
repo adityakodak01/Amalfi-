@@ -1,0 +1,60 @@
+// Phase 2 (accounts + sync): ready for use, not written by the app yet.
+{
+  "name": "MealLog",
+  "type": "object",
+  "title": "MealLog",
+  "description": "A logged meal or food item",
+  "properties": {
+    "eaten_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "slot": {
+      "type": "string",
+      "enum": [
+        "b",
+        "l",
+        "d",
+        "s"
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "kcal": {
+      "type": "number"
+    },
+    "protein_g": {
+      "type": "number"
+    },
+    "carbs_g": {
+      "type": "number"
+    },
+    "fat_g": {
+      "type": "number"
+    },
+    "source": {
+      "type": "string"
+    },
+    "local_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "eaten_at",
+    "name",
+    "kcal"
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+// Phase 2 (accounts + sync): ready for use, not written by the app yet.
+{
+  "name": "RunLog",
+  "type": "object",
+  "title": "RunLog",
+  "description": "A completed run",
+  "properties": {
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "miles": {
+      "type": "number"
+    },
+    "seconds": {
+      "type": "number"
+    },
+    "run_type": {
+      "type": "string"
+    },
+    "effort": {
+      "type": "number"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "gps",
+        "manual",
+        "strava"
+      ]
+    },
+    "route": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      }
+    },
+    "local_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "started_at",
+    "miles",
+    "seconds"
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

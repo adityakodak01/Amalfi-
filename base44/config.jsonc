@@ -1,0 +1,17 @@
+// Base44 project configuration for Apollo Method.
+// Docs: https://docs.base44.com/developers/backend/overview/project-structure
+{
+  "name": "Apollo Method",
+  "description": "Hybrid lifting, running and nutrition coach",
+
+  // Public so beta testers can open the link without an account.
+  // Their training data stays on their own device for now.
+  "visibility": "public",
+
+  "site": {
+    "installCommand": "npm install",
+    "buildCommand": "npm run build",
+    "serveCommand": "npm run dev",
+    "outputDirectory": "./dist"
+  }
+}

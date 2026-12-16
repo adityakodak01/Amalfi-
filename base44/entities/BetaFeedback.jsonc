@@ -1,0 +1,23 @@
+{
+  "name": "BetaFeedback",
+  "type": "object",
+  "title": "Beta feedback",
+  "description": "Reports sent from the Send feedback sheet in the You tab",
+  "properties": {
+    "type": { "type": "string", "enum": ["Bug", "Confusing", "Idea"], "description": "What kind of feedback" },
+    "message": { "type": "string", "description": "What the tester wrote" },
+    "screen": { "type": "string", "description": "Tab the tester was on" },
+    "report": { "type": "string", "description": "Full report: plan settings, counts, recent errors" },
+    "tester": { "type": "string", "description": "Tester email if signed in" },
+    "user_agent": { "type": "string", "description": "Device and browser" },
+    "status": { "type": "string", "enum": ["new", "triaged", "fixed", "wontfix"], "default": "new" }
+  },
+  "required": ["message"],
+  // Only written by the submitFeedback function (service role). Testers can't read others' reports.
+  "rls": {
+    "create": false,
+    "read": { "created_by": "{{user.email}}" },
+    "update": false,
+    "delete": false
+  }
+}

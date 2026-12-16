@@ -1,0 +1,32 @@
+// Phase 2 (accounts + sync): ready for use, not written by the app yet.
+{
+  "name": "WeighIn",
+  "type": "object",
+  "title": "WeighIn",
+  "description": "A bodyweight entry",
+  "properties": {
+    "measured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "weight_lb": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "measured_at",
+    "weight_lb"
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+// Phase 2 (accounts + sync): ready for use, not written by the app yet.
+{
+  "name": "TrainingProfile",
+  "type": "object",
+  "title": "TrainingProfile",
+  "description": "Onboarding answers and plan settings for one user",
+  "properties": {
+    "plan": {
+      "type": "object",
+      "description": "The app P object: days, runs, goals, paces, units"
+    },
+    "app_version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "plan"
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+// Phase 2 (accounts + sync): ready for use, not written by the app yet.
+{
+  "name": "Workout",
+  "type": "object",
+  "title": "Workout",
+  "description": "A completed lifting session",
+  "properties": {
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "name": {
+      "type": "string"
+    },
+    "duration_min": {
+      "type": "number"
+    },
+    "sets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "exercise": {
+            "type": "string"
+          },
+          "weight_lb": {
+            "type": "number"
+          },
+          "reps": {
+            "type": "number"
+          },
+          "set_type": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "local_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "started_at",
+    "name"
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}
