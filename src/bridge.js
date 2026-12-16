@@ -1,4 +1,4 @@
-// Connects the Apollo app (index.html) to its Base44 backend.
+// Connects the Cortona app (index.html) to its Base44 backend.
 // The app looks for window.APOLLO_AI and window.APOLLO_FEEDBACK; when they exist,
 // AI features run through the apolloAI function and feedback goes to BetaFeedback.
 import { createClient, getAccessToken } from '@base44/sdk';

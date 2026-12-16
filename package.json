@@ -1,13 +1,13 @@
 {
-  "name": "apollo-method",
+  "name": "cortona",
   "private": true,
-  "version": "0.9.0",
+  "version": "0.9.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "setup": "npx -y base44@latest login && npx -y base44@latest link --create --name \"Apollo Method\" --description \"Hybrid lifting, running and nutrition coach\" && npx -y base44@latest deploy --build -y",
+    "setup": "npx -y base44@latest login && npx -y base44@latest link --create --name \"Cortona\" --description \"Lift, run and fuel on one plan\" && npx -y base44@latest deploy --build -y",
     "ship": "npx -y base44@latest deploy --build -y"
   },
   "dependencies": {

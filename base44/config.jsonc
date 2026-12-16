@@ -1,8 +1,8 @@
-// Base44 project configuration for Apollo Method.
+// Base44 project configuration for Cortona.
 // Docs: https://docs.base44.com/developers/backend/overview/project-structure
 {
-  "name": "Apollo Method",
-  "description": "Hybrid lifting, running and nutrition coach",
+  "name": "Cortona",
+  "description": "Lift, run and fuel on one plan",
 
   // Public so beta testers can open the link without an account.
   // Their training data stays on their own device for now.

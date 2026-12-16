@@ -1,4 +1,4 @@
-// Apollo AI: every AI feature in the app (meal photos, label and menu scans,
+// Cortona AI: every AI feature in the app (meal photos, label and menu scans,
 // meal ideas, the in-workout weight coach and the weekly review) calls this.
 // The app sends a prompt and up to 2 images; this returns parsed JSON.
 import { createClientFromRequest } from "npm:@base44/sdk";
