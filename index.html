@@ -638,10 +638,6 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
   var HX_SKIP={chk:1,trksave:1,wsave:1,wfin:1},HX_WARN={delgo:1,delrun:1,mdel:1,wdiscard:1,pclear:1,delask:1,smdel:1,exdel:1};
   function hxKind(b){var a=b.dataset&&b.dataset.act||'';if(HX_SKIP[a])return '';if(HX_WARN[a])return 'warn';if(b.closest('.nav')||b.closest('.sw,.s2,.seg,.chips,.pseg')||b.getAttribute('role')==='switch')return 'select';return 'tap';}
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button,[data-pw],[data-cwk],summary,a');if(b&&!b.disabled){var hk=hxKind(b);if(hk)HX(hk);}var j=e.target.closest&&e.target.closest('.sw,.s2 [data-act]');JT=j?j.dataset.act:'';if(JT)setTimeout(function(){JT='';},400);},true);
-  function celebrate(lv){try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=document.createElement('canvas'),dpr=Math.min(2,window.devicePixelRatio||1),W=innerWidth,H=innerHeight;c.width=W*dpr;c.height=H*dpr;c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:200';document.body.appendChild(c);var x=c.getContext('2d');x.scale(dpr,dpr);
-    var cols=['#a3161b','#d9a3a0','#faf1e6','#6e0f13','#e8c7b0'],N=lv>1?140:90,P2=[],t0=performance.now();for(var i=0;i<N;i++){var side=i%2,a=(side?-1:1)*(0.35+Math.random()*0.55);P2.push({x:side?W+10:-10,y:H*0.72,vx:Math.cos(a)*(6+Math.random()*7)*(side?1:1)*(side?-1:1)*-1,vy:-(9+Math.random()*9),r:Math.random()*Math.PI,vr:(Math.random()-.5)*.3,w:5+Math.random()*6,h:8+Math.random()*8,c:cols[i%cols.length],sh:Math.random()<.3});}
-    P2.forEach(function(q,i){q.vx=(i%2?-1:1)*(3+Math.random()*7);});
-    (function f(n){var t=n-t0;x.clearRect(0,0,W,H);P2.forEach(function(q){q.vy+=0.32;q.vx*=0.99;q.x+=q.vx;q.y+=q.vy;q.r+=q.vr;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.globalAlpha=Math.max(0,1-t/1900);x.fillStyle=q.c;if(q.sh){x.beginPath();x.arc(0,0,q.w/2,0,7);x.fill();}else x.fillRect(-q.w/2,-q.h/2,q.w,q.h*(.4+.6*Math.abs(Math.cos(q.r*2))));x.restore();});if(t<1900)requestAnimationFrame(f);else c.remove();})(t0);}catch(e){}}
   var LASTV='',NUMS={};
   function tweenNums(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){LASTV=V;return;}var same=LASTV===V;LASTV=V;document.querySelectorAll('#app .bigrow b,#app .tx b,#app .hn').forEach(function(el,i){var t=el.textContent.trim(),m=t.match(/^([\d,]+)(\.(\d+))?$/);if(!m)return;var k=V+i,v=parseFloat(t.replace(/,/g,'')),old=NUMS[k];NUMS[k]=v;if(!same||old===undefined||old===v)return;var dp=m[3]?m[3].length:0,c=t.indexOf(',')>=0,t0=performance.now();
     (function f(n){var q=Math.min(1,(n-t0)/480),e=1-Math.pow(1-q,3),y=old+(v-old)*e,sx=dp?y.toFixed(dp):Math.round(y)+'';if(c)sx=(+sx).toLocaleString(undefined,{minimumFractionDigits:dp,maximumFractionDigits:dp});el.textContent=q<1?sx:t;if(q<1)requestAnimationFrame(f);else{el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');}})(t0);});}
@@ -945,7 +941,7 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
     else if(a==='trkpause'){pauseTrack();}
     else if(a==='trkfinish'){finishTrack();}
     else if(a==='trt'){TR.type=t.dataset.t;sumView();}
-    else if(a==='trksave'){S.runs.push(trkRun());save();HX('win');setTimeout(function(){celebrate(1);},250);closeTrack();render();toast('Run saved.');}
+    else if(a==='trksave'){S.runs.push(trkRun());save();HX('win');closeTrack();render();toast('Run saved.');}
     else if(a==='trkshare'){shareRun(trkRun(),TR.cb);}
     else if(a==='trkdiscard'){if(TR&&!TR.done)stopTrack();closeTrack();}
     else if(a==='trkmanual'){closeTrack();openRun();}
@@ -1082,7 +1078,7 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
     sets.forEach(function(x){vol+=x.w*x.r;var e=e1(x.w,x.r);if(e>(cur[x.ex]||0))cur[x.ex]=e;});
     for(n in cur){if(prior[n]&&cur[n]>prior[n]*1.005)prs.push(esc(n)+': estimated 1RM '+Math.round(cur[n])+' lb, up '+Math.round(cur[n]-prior[n]));}
     var dur=Math.max(1,Math.round((Date.now()-LG.t0)/60000)),name=LG.name;
-    S.sess.push({id:'s'+Date.now(),ts:Date.now(),name:name,dur:dur,sets:sets});S.draft=null;save();HX('win');setTimeout(function(){celebrate(prs.length?2:1);},250);
+    S.sess.push({id:'s'+Date.now(),ts:Date.now(),name:name,dur:dur,sets:sets});S.draft=null;save();HX('win');
     var after=b3()[7],dl=(before!==null&&after!==null&&after!==before)?(after>before?'+':'\u2212')+Math.abs(after-before)+' lb':'';
     Q('lgr').innerHTML='<div class="in"><header class="head"><div><span class="eyebrow">Workout saved</span><h1>'+esc(name)+'</h1></div></header><div class="card"><div class="mini"><div><small>Sets</small><b>'+sets.length+'</b></div><div><small>Volume</small><b>'+Math.round(vol).toLocaleString()+'</b></div><div><small>Time</small><b>'+dur+'m</b></div></div></div>'+
       '<div class="card"><div class="sec-h"><h3>'+(prs.length?'New records':'No records this time')+'</h3></div>'+(prs.length?prs.map(function(p){return '<div class="rr"><b>'+p+'</b></div>';}).join(''):'<p class="muted" style="font-size:13px;line-height:1.4">Next targets are set on the Lift tab.</p>')+(dl?'<div class="note">Big 3 total '+dl+' this week.</div>':'')+'</div><button class="btn red w" data-act="fbstart">Rate how it felt</button><button class="link" data-act="lgdone">Skip and finish</button></div>';
