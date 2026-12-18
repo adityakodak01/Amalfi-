@@ -16,7 +16,7 @@ That script:
 1. installs packages
 2. signs you in to Base44 (opens your browser)
 3. creates a new Base44 app called **Cortona** and links this folder to it
-4. deploys the data models, the two backend functions and the site
+4. deploys the data models, the backend functions and the site
 
 Then open the app with `npx base44@latest site open`, or find it on your Base44 dashboard.
 
@@ -43,6 +43,7 @@ The branch must be named `main`. Once GitHub is connected, publish from Base44 r
 | `base44/functions/submitFeedback` | Saves tester feedback. |
 | `base44/functions/trackEvents` | Anonymous usage events and crash reports. |
 | `base44/functions/cloudBackup` | Private backup of each tester's data, keyed by a hash of their backup code. |
+| `base44/functions/foodLookup` | Barcode lookup in Open Food Facts. Stores nothing. |
 | `base44/entities/BetaFeedback` | Tester reports. Read them in the dashboard under **Data → BetaFeedback**. |
 | `base44/entities/TesterEvent` | What testers do: app_open, onboarding_done, tab, workout_done, run_saved, meal_logged, weigh_in, ai, feedback_sent, install, cloud_restore, error. |
 | `base44/entities/CloudBackup` | Backups. Only the function can read them. |

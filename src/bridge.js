@@ -88,6 +88,14 @@ if (appId) {
   // ---- feedback
   window.APOLLO_FEEDBACK = async (report) => unwrap(await base44.functions.invoke('submitFeedback', report));
 
+  // ---- barcode lookup (Open Food Facts, server side)
+  window.APOLLO_FOOD = {
+    async lookup(code) {
+      const r = unwrap(await base44.functions.invoke('foodLookup', { code }));
+      return r && r.found ? r : null;
+    },
+  };
+
   // ---- cloud backup
   window.APOLLO_SYNC = {
     async save(id, data) { return unwrap(await base44.functions.invoke('cloudBackup', { action: 'save', tid: id, data })); },
