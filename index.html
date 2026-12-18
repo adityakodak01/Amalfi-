@@ -1109,19 +1109,19 @@ body:has(#rest:not([hidden])) #app{padding-bottom:250px}
   function beep(){HX('heavy');try{if(navigator.vibrate)navigator.vibrate([200,100,200]);var A=window.AudioContext||window.webkitAudioContext,c=new A(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.1;o.start();o.stop(c.currentTime+.25);}catch(e){}}
   function stopRest(){if(RV){clearInterval(RV);RV=null;}RS=null;var b=Q('rest');if(b)b.hidden=true;}
   /* Smart rest: set by lift type, rep target, effort on the set just done, fatigue, goal, and what this lifter actually takes */
-  function smartRest(X,k){var st=X.sets[k]||{},why=[],base,reps=+X.reps||8,cmp=X.cmp||(X.cmp===undefined&&CMP.test(X.n));
+  function smartRest(X,k){var st=X.sets[k]||{},why=[],base,reps=+X.reps||8,cmp=X.cmp||(X.cmp===undefined&&CMP.test(X.n)),lo,hi;
     if(X.ss==='A')return{s:15,why:'Superset · go straight to the next lift'};
     if(st.t==='warm')return{s:60,why:'Warm-up set'};
-    if(cmp){base=reps<=5?180:reps<=8?150:120;why.push(reps<=5?'Heavy compound':'Compound');}else{base=reps<=8?105:reps<=12?75:60;why.push('Isolation');}
-    if(cmp&&X.ix===0){base+=30;}
-    if(st.t==='top'){base+=60;why=['Top set'];}
+    if(cmp){lo=120;hi=150;base=reps<=5?150:reps<=8?135:120;why.push(reps<=5?'Heavy compound':'Compound');if(X.ix===0)base+=15;}
+    else{lo=60;hi=90;base=reps<=10?90:reps<=14?75:60;why.push('Accessory');}
+    if(st.t==='top'){base=hi;why=['Top set'];}
     var pr=+st.pr||reps,r=+st.r||0;
-    if(r&&r<pr){var sh=Math.min(2,pr-r);base+=30*sh;why.push(sh+' rep'+(sh>1?'s':'')+' short');}
+    if(r&&r<pr){var sh=Math.min(2,pr-r);base+=15*sh;why.push(sh+' rep'+(sh>1?'s':'')+' short');}
     else if(r&&r>=pr+2){base-=15;why.push('felt easy');}
     var done=X.sets.filter(function(z){return z.d&&z.t!=='warm';}).length;if(cmp&&done>=3){base+=15;why.push('fatigue building');}
-    if(P.goal==='str')base*=1.12;
-    var L=P.restL;if(L&&L.n>=3)base*=Math.max(.8,Math.min(1.25,L.m));
-    var sec=Math.round(Math.max(45,Math.min(300,base))/15)*15;
+    if(P.goal==='str')base*=1.1;
+    var L=P.restL;if(L&&L.n>=3)base*=Math.max(.85,Math.min(1.15,L.m));
+    var sec=Math.round(Math.max(lo,Math.min(hi,base))/15)*15;
     return{s:sec,why:why.join(' · ')};}
   function restLearn(planned,actual){if(planned<45||actual<10)return;var L=P.restL||{n:0,m:1},r=Math.max(.5,Math.min(1.6,actual/planned));L.m=L.n?L.m*.8+r*.2:r;L.n=Math.min(50,L.n+1);P.restL=L;save();}
   var RS=null;
