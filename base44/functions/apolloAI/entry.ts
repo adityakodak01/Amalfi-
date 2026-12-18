@@ -49,15 +49,14 @@ Deno.serve(async (req) => {
     for (const img of images) {
       const file = decodeImage(String(img));
       if (!file) return fail("bad_image", "Photo could not be read. Try a smaller photo.");
-      // Prefer private storage with a short-lived link, since these are personal photos.
+      // Personal photos: private storage with a 10-minute link only. Never fall back to a public URL.
       try {
         const up = await core.UploadPrivateFile({ file });
         const signed = await core.CreateFileSignedUrl({ file_uri: up.file_uri, expires_in: 600 });
         if (!signed?.signed_url) throw new Error("no signed url");
         file_urls.push(signed.signed_url);
       } catch {
-        const up = await core.UploadFile({ file });
-        file_urls.push(up.file_url);
+        return fail("photo_storage", "Photo analysis isn't available right now. Try again later.");
       }
     }
 

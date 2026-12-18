@@ -17,15 +17,15 @@
 .cm::after{content:'';position:absolute;left:38%;right:38%;bottom:16%;height:max(1px,calc(var(--s)*.014));background:#d9a3a0;border-radius:2px}.head .eyebrow{display:flex;align-items:center;gap:7px}.head .eyebrow::before{content:'C';display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:4px;background:linear-gradient(150deg,#a3161b,#2a0a0d);color:#faf1e6;font-family:'Bodoni Moda','Didot',Georgia,serif;font-weight:600;font-size:12.5px;letter-spacing:0;text-transform:none;line-height:1;padding-bottom:1px;flex:none}.lift .head .eyebrow::before,.dk .head .eyebrow::before{background:linear-gradient(150deg,#a3161b,#2a0a0d)}
 .nav{position:fixed}.nav button{position:relative;z-index:1}.nind{position:absolute;top:6px;bottom:6px;left:0;border-radius:20px;background:rgba(217,163,160,.16);transition:transform .38s cubic-bezier(.2,.8,.2,1),width .38s cubic-bezier(.2,.8,.2,1);z-index:0;pointer-events:none}
 .sheet>.sh::before,.sheet>.sh.dk::before{content:'';display:block;width:38px;height:5px;border-radius:3px;background:rgba(127,100,90,.35);margin:-6px auto 12px}
-.sh.st>*{animation:fi .42s cubic-bezier(.2,.8,.2,1) both}.sh.st>*:nth-child(2){animation-delay:.03s}.sh.st>*:nth-child(3){animation-delay:.06s}.sh.st>*:nth-child(4){animation-delay:.09s}.sh.st>*:nth-child(5){animation-delay:.12s}.sh.st>*:nth-child(n+6){animation-delay:.15s}
+.sh.stg>*{animation:fi .42s cubic-bezier(.2,.8,.2,1) both}.sh.stg>*:nth-child(2){animation-delay:.03s}.sh.stg>*:nth-child(3){animation-delay:.06s}.sh.stg>*:nth-child(4){animation-delay:.09s}.sh.stg>*:nth-child(5){animation-delay:.12s}.sh.stg>*:nth-child(n+6){animation-delay:.15s}
 @keyframes ckpop{0%{transform:scale(.55)}55%{transform:scale(1.18)}100%{transform:scale(1)}}.ck.on{animation:ckpop .32s cubic-bezier(.2,.8,.2,1)}
 @keyframes bump{40%{transform:scale(1.06)}}.bump{display:inline-block;animation:bump .32s ease}
 .lrow,.yi.yb,.opt{transition:background-color .15s ease,transform .14s cubic-bezier(.2,.8,.2,1)}.lrow:active,.yi.yb:active,.opt:active{background-color:rgba(127,100,90,.08)}
 .card{transition:transform .16s cubic-bezier(.2,.8,.2,1)}
 @keyframes ringin{from{stroke-dashoffset:var(--len,300)}}
-@media (prefers-reduced-motion:reduce){.nind{transition:none}.sh.st>*,.ck.on,.bump{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.nind{transition:none}.sh.stg>*,.ck.on,.bump{animation:none!important}}
 .brand,.head h1,#ob h1,.wm{font-family:'Bodoni Moda','Didot','Bodoni 72',Georgia,serif;font-weight:500;letter-spacing:-.005em}.head h1{font-size:34px;line-height:1.04}#ob h1{font-weight:500}.wm{display:block;font-size:17px;letter-spacing:.38em;text-transform:uppercase;padding-left:.42em;color:var(--ink);font-weight:600}
-:root{--page:#e9dfd0;--bg:#f1e6d6;--card:#faf1e6;--soft:#eadfd0;--ink:#1c0709;--muted:#7a6558;--red:#8c1115;--rose:#d9a3a0;--track:#e0d5c6;--hero:#2a0a0d;--hero2:#1c0709;--ht:#faf1e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--page:#e9dfd0;--bg:#f1e6d6;--card:#faf1e6;--soft:#eadfd0;--ink:#1c0709;--muted:#6b5649;--red:#8c1115;--rose:#d9a3a0;--track:#e0d5c6;--hero:#2a0a0d;--hero2:#1c0709;--ht:#faf1e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0f0405;--bg:#170708;--card:#241012;--soft:#2e1619;--ink:#faf1e6;--muted:#b49a8c;--track:#3a1e21;--hero:#3a0e12;--hero2:#240709;color-scheme:dark}}
 :root[data-theme="dark"]{--page:#0f0405;--bg:#170708;--card:#241012;--soft:#2e1619;--ink:#faf1e6;--muted:#b49a8c;--track:#3a1e21;--hero:#3a0e12;--hero2:#240709;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
@@ -54,7 +54,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .moves{list-style:none;padding:0;margin:12px 0 0}
 .moves li{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:8px;padding:10px 0;border-top:1px solid rgba(250,241,230,.1);font-size:15px;font-weight:600}
 .moves small{display:block;font-weight:400;font-size:12px;color:var(--rose);margin-top:1px}.moves .n{font-size:12px;font-weight:800;color:var(--rose)}
-.tag{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 8px;background:rgba(250,241,230,.1);color:var(--rose)}
+.tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 8px;background:rgba(250,241,230,.1);color:var(--rose)}
 .tag.s{background:var(--rose);color:var(--hero2)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stat{background:rgba(250,241,230,.07);border-radius:20px;padding:14px 12px;min-width:0}
@@ -77,7 +77,7 @@ details.rec summary .more{font-size:12px;font-weight:700;color:var(--red);white-
 .wst.dk2 li{border-top-color:rgba(255,255,255,.18)}.wst.dk2 li:before{background:#fff;color:var(--red)}.wtot{font-size:13px!important;font-weight:700;margin-top:6px}.today .eyebrow{opacity:.75}
 .tl{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 .col{background:var(--soft);border-radius:14px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:4px}
-.col small{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.col small{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.04em}
 .col.t{background:var(--ink)}.col.t small{color:var(--rose)}.col.t .bar-w{background:rgba(250,241,230,.12)}
 .cell{width:80%;height:30px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:800}
 .cell.l{background:var(--red);color:#fff}.cell.r{background:var(--rose);color:#1c0709}.cell.e{background:var(--track);opacity:.55}
@@ -105,7 +105,7 @@ details.rec summary .more{font-size:12px;font-weight:700;color:var(--red);white-
 .dc .b{width:100%;border-radius:8px;min-height:4px;position:relative}
 .dc .pl{width:100%;border-radius:8px;border:2px dashed var(--rose);background:none}
 .dc .ac{background:var(--red)}
-.dl{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:6px;text-align:center;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.04em}.dl .t{color:var(--red)}
+.dl{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:6px;text-align:center;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.04em}.dl .t{color:var(--red)}
 .dnav{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 12px}.dnav b{font-size:15px;font-weight:800}.dnav .ib{font-size:24px;line-height:1}
 .slot{padding:12px 0;border-top:1px solid var(--track)}.slot:first-of-type{border-top:0;padding-top:4px}.slh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}.slh b{font-size:16px;font-weight:800}.slh span{font-size:13px;font-weight:700;color:var(--muted)}.slot .rr:first-of-type{border-top:0;padding-top:6px}.sla{display:flex;gap:16px;flex-wrap:wrap}
 .rr{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:12px 0;border-top:1px solid var(--track)}
@@ -247,9 +247,10 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
 .opt.on{box-shadow:inset 0 0 0 2px var(--red),var(--gl-hi),var(--gl-sh)}
 .ib,.dots{transition:background-color .15s ease,transform .12s ease}
 .ib:active,.dots:active{background:rgba(255,255,255,.5);box-shadow:var(--gl-hi);transform:scale(.92)}
-.dk .seg button:not(.on),.dk .ck:not(.on),.dk .mv,.wh .ck:not(.on){background:var(--gl-sheen),rgba(255,255,255,.10);border-color:rgba(255,255,255,.14);color:var(--ht)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nav{background:#2e1619}.seg button,.ck,.mv,.opt,.oc{background:var(--soft)}}
 .wnote{display:block;width:100%;box-sizing:border-box;margin:4px 0 12px;border:.5px solid rgba(255,255,255,.7);border-radius:16px;padding:12px 14px;font:inherit;font-size:15px;color:var(--ink);background:rgba(255,255,255,.55);-webkit-backdrop-filter:var(--gl-f);backdrop-filter:var(--gl-f);box-shadow:var(--gl-hi);resize:none}.wnote:focus{outline:none;box-shadow:var(--gl-hi),0 0 0 2px var(--rose)}.wnt{font-size:14px;color:var(--ink);font-style:italic;margin:4px 0 10px;line-height:1.4}
+.s2 button{position:relative}.s2 button::after{content:'';position:absolute;inset:-6px -3px}
+#msheet{z-index:70}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -270,11 +271,11 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
 
 <div class="sheet" id="psheet" hidden><div class="sh" role="dialog" aria-label="Your plan answers"><h3>Your plan answers</h3><p class="sub">Change an answer and every screen rebuilds around it.</p><div id="qs"></div>
   <div class="q"><span class="eyebrow">Units</span><div class="seg"><button data-k="u" data-val="lb" id="ulb">lb</button><button data-k="u" data-val="kg" id="ukg">kg</button></div></div>
-  <div class="q"><span class="eyebrow">Your name (optional)</span><input type="text" id="pname" maxlength="24" autocomplete="given-name" placeholder="First name"></div>
-  <div class="q"><span class="eyebrow">Bodyweight (lb), sets your meal targets</span><input type="number" id="bw" inputmode="decimal" min="80" max="400"></div>
+  <div class="q"><label class="eyebrow" for="pname">Your name (optional)</label><input type="text" id="pname" maxlength="24" autocomplete="given-name" placeholder="First name"></div>
+  <div class="q"><label class="eyebrow" for="bw">Bodyweight (lb), sets your meal targets</label><input type="number" id="bw" inputmode="decimal" min="80" max="400"></div>
   <div class="q"><span class="eyebrow">Sex, age and height (for your calorie target)</span><div class="two"><div><span class="fl">Sex</span><select id="psex" aria-label="Sex used in the calorie formula"><option value="m">Male</option><option value="f">Female</option></select></div><div><span class="fl">Age</span><input type="number" id="page" inputmode="numeric" min="14" max="90" placeholder="Age" aria-label="Age"></div></div><div class="two" style="margin-top:10px"><div><span class="fl">Height (ft)</span><input type="number" id="pft" inputmode="numeric" min="3" max="7" placeholder="ft" aria-label="Height feet"></div><div><span class="fl">Height (in)</span><input type="number" id="pin" inputmode="numeric" min="0" max="11" placeholder="in" aria-label="Height inches"></div></div></div>
   <div class="q"><span class="eyebrow">Recent race time (sets pace targets)</span><div class="seg" id="prtd"></div><input type="text" id="prt" inputmode="numeric" placeholder="Time, e.g. 25:00" style="margin-top:8px"></div>
-  <div class="q"><span class="eyebrow">Race date (optional)</span><input type="date" id="prd"></div>
+  <div class="q"><label class="eyebrow" for="prd">Race date (optional)</label><input type="date" id="prd"></div>
   <div class="q"><span class="eyebrow">Sample history</span><div class="seg"><button data-act="demo" id="demoB"></button></div></div>
   <button class="link" data-act="csv">Export everything (CSV)</button><br><button class="link" data-act="backup">Back up my data</button><br><button class="link" data-act="restore">Restore from a backup</button><br><button class="link" data-act="clear">Clear my logged runs, workouts and meals</button>
   <button class="btn red w" data-act="close">Done</button></div></div>
@@ -282,7 +283,7 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
 <div class="sheet" id="rsheet" hidden><div class="sh" role="dialog" aria-label="Log a run"><h3>Log a run</h3>
   <div class="q"><span class="eyebrow">Type</span><div class="seg" id="rtype"></div></div>
   <div class="two q"><div><span class="eyebrow muted" style="margin-bottom:8px">Distance (mi)</span><input type="number" id="rmi" inputmode="decimal" step="0.01" min="0"></div><div><span class="eyebrow muted" style="margin-bottom:8px">Time (mm:ss)</span><input type="text" id="rt" inputmode="numeric" placeholder="30:00"></div></div>
-  <div class="q"><span class="eyebrow">Effort <b id="reff" style="color:var(--ink)">5</b>/10</span><input type="range" id="re" min="1" max="10" value="5"></div>
+  <div class="q"><label class="eyebrow" for="re">Effort <b id="reff" style="color:var(--ink)">5</b>/10</label><input type="range" id="re" min="1" max="10" value="5"></div>
   <p class="err" id="rerr"></p><button class="btn red w" data-act="saverun">Save run</button><button class="link" data-act="close">Cancel</button></div></div>
 
 <div class="lgr" id="trk" hidden></div>
@@ -482,12 +483,12 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
     var L=44,R=326,T=20,B=158,W=R-L,H=B-T,step=W/8,s='';
     var mMax=Math.max(5,Math.ceil(Math.max.apply(null,mi)/5)*5),vals=st.filter(function(v){return v!==null;});
     var sMin=vals.length?Math.max(0,Math.floor(Math.min.apply(null,vals)*2)/2-.5):0,sMax=vals.length?Math.ceil(Math.max.apply(null,vals)*2)/2+.5:4;
-    s+='<text x="'+(L-6)+'" y="9" text-anchor="end" font-size="9" font-weight="700" fill="var(--red)">\u00d7BW</text><text x="'+(R+6)+'" y="9" font-size="9" font-weight="700" fill="var(--muted)">mi</text>';
+    s+='<text x="'+(L-6)+'" y="9" text-anchor="end" font-size="10" font-weight="700" fill="var(--red)">\u00d7BW</text><text x="'+(R+6)+'" y="9" font-size="10" font-weight="700" fill="var(--muted)">mi</text>';
     for(var i=0;i<=4;i++){var y=B-H*i/4;s+='<line x1="'+L+'" x2="'+R+'" y1="'+y+'" y2="'+y+'" stroke="var(--track)"/>'+
-      (vals.length?'<text x="'+(L-6)+'" y="'+(y+3)+'" text-anchor="end" font-size="9" fill="var(--red)">'+(sMin+(sMax-sMin)*i/4).toFixed(1)+'</text>':'')+
-      '<text x="'+(R+6)+'" y="'+(y+3)+'" font-size="9" fill="var(--muted)">'+Math.round(mMax*i/4)+'</text>';}
+      (vals.length?'<text x="'+(L-6)+'" y="'+(y+3)+'" text-anchor="end" font-size="10" fill="var(--red)">'+(sMin+(sMax-sMin)*i/4).toFixed(1)+'</text>':'')+
+      '<text x="'+(R+6)+'" y="'+(y+3)+'" font-size="10" fill="var(--muted)">'+Math.round(mMax*i/4)+'</text>';}
     mi.forEach(function(v,k){var d=new Date(mon-(7-k)*7*DAY),bw=step*.5,x=L+step*k+(step-bw)/2,h=H*v/mMax;
-      s+='<rect x="'+x+'" y="'+(B-h)+'" width="'+bw+'" height="'+h+'" rx="3" fill="var(--rose)" opacity="'+(k===7?1:.6)+'"/><text x="'+(L+step*k+step/2)+'" y="'+(B+15)+'" text-anchor="middle" font-size="9" fill="var(--muted)">'+MO[d.getMonth()]+' '+d.getDate()+'</text>';});
+      s+='<rect x="'+x+'" y="'+(B-h)+'" width="'+bw+'" height="'+h+'" rx="3" fill="var(--rose)" opacity="'+(k===7?1:.6)+'"/><text x="'+(L+step*k+step/2)+'" y="'+(B+15)+'" text-anchor="middle" font-size="10" fill="var(--muted)">'+MO[d.getMonth()]+' '+d.getDate()+'</text>';});
     var pts=[];st.forEach(function(v,k){if(v!==null)pts.push([L+step*k+step/2,B-H*(v-sMin)/(sMax-sMin)]);});
     if(pts.length){s+='<polyline points="'+pts.map(function(p){return p.join(',');}).join(' ')+'" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
       pts.forEach(function(p,k){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(k===pts.length-1?4.5:3)+'" fill="var(--red)"/>';});}
@@ -510,7 +511,7 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
     if(P.runs>0)it.push([runs().length>0,'Do your first run','GPS, manual or Strava import','gsr']);
     it.push([!!P.ai,'Turn on AI features','Photo calories and the weight coach','gsy']);
     var d=it.filter(function(x){return x[0];}).length;if(d===it.length)return '';
-    return '<section class="card gs"><div class="sec-h"><h3>Get started</h3><span>'+d+' of '+it.length+' done</span></div><div class="prog"><i style="width:'+(d/it.length*100)+'%"></i></div>'+it.map(function(x){return '<button class="lrow'+(x[0]?' dn':'')+'" data-act="'+x[3]+'"'+(x[0]?' disabled':'')+'><span style="display:flex;align-items:center"><span class="ci">'+(x[0]?'\u2713':'')+'</span><span><b>'+x[1]+'</b><small style="display:block;color:var(--muted);font-size:12px;margin-top:2px">'+x[2]+'</small></span></span>'+(x[0]?'':'<span class="chev"></span>')+'</button>';}).join('')+'<button class="link" data-act="gsx">Hide this</button></section>';
+    return '<section class="card gs"><div class="sec-h"><h3>Get started</h3><span>'+d+' of '+it.length+' done</span></div><div class="prog" role="progressbar" aria-label="Setup progress" aria-valuemin="0" aria-valuemax="'+it.length+'" aria-valuenow="'+d+'"><i style="width:'+(d/it.length*100)+'%"></i></div>'+it.map(function(x){return '<button class="lrow'+(x[0]?' dn':'')+'" data-act="'+x[3]+'"'+(x[0]?' disabled':'')+'><span style="display:flex;align-items:center"><span class="ci">'+(x[0]?'\u2713':'')+'</span><span><b>'+x[1]+'</b><small style="display:block;color:var(--muted);font-size:12px;margin-top:2px">'+x[2]+'</small></span></span>'+(x[0]?'':'<span class="chev"></span>')+'</button>';}).join('')+'<button class="link" data-act="gsx">Hide this</button></section>';
   }
   function weekReview(){
     if(ti>2||!(P.start&&P.start<mon))return '';var old=WKO;WKO=-1;var w=build().w,gl=0,pl=0,dl=0,i;w.forEach(function(x,j){if(x.run)gl+=x.run.mi;if(x.lift){pl++;if(sess().some(function(q){var d0=mon-7*DAY+j*DAY;return q.ts>=d0&&q.ts<d0+DAY&&canon(q.name)===canon(x.lift.n);}))dl++;}});WKO=old;
@@ -539,8 +540,8 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
       else card='<div><span class="eyebrow">Today · '+DN[ti]+'</span><h2>Rest day</h2></div><p>Recovery is part of the plan. '+esc(tmTxt)+(fh?' '+esc(fh):'')+'</p>';var __u=(nl>-1?'Next lift: '+DN[nl]+', '+w[nl].lift.n+'.':'')+'</p>';}
     var pl=0,dl=0;w.forEach(function(y,j){if(y.lift){pl++;if(loggedLift(j,y))dl++;}});
     return head(phaseTxt(),g)+
-    '<section class="hero"><div class="stats"><button class="stat" data-v="run" aria-label="Weekly miles, open Run"><span class="k">Weekly miles</span><div class="v"><b>'+mi[7].toFixed(1)+'</b><u>mi</u></div><div class="d">'+(goal?'of '+goal+' mi':'No runs planned')+'</div>'+spark(mi)+'</button>'+
-    '<button class="stat" data-v="lift" aria-label="Strength ratio, open Lift"><span class="k">Strength ratio</span><div class="v"><b>'+(cur===null?'\u2014':cur.toFixed(2))+'</b><u>\u00d7 BW</u></div><div class="d">'+(cur===null?'Log a push, pull or legs lift':(function(){var L=lvlOf(cur),b4=st[3]!==null?st[3]:st.filter(function(v){return v!==null;})[0],ch=b4!==undefined&&b4!==null&&b4!==cur?(cur>b4?'+':'−')+Math.abs(cur-b4).toFixed(2)+' in 4 wks':'';return L.n+(ch?' · '+ch.replace(' in 4 wks',''):'');})())+'</div>'+spark(st)+'</button></div></section>'+
+    '<section class="hero"><div class="stats"><button class="stat" data-v="run"><span class="k">Weekly miles</span><div class="v"><b>'+mi[7].toFixed(1)+'</b><u>mi</u></div><div class="d">'+(goal?'of '+goal+' mi':'No runs planned')+'</div>'+spark(mi)+'</button>'+
+    '<button class="stat" data-v="lift"><span class="k">Strength ratio</span><div class="v"><b>'+(cur===null?'\u2014':cur.toFixed(2))+'</b><u>\u00d7 BW</u></div><div class="d">'+(cur===null?'Log a push, pull or legs lift':(function(){var L=lvlOf(cur),b4=st[3]!==null?st[3]:st.filter(function(v){return v!==null;})[0],ch=b4!==undefined&&b4!==null&&b4!==cur?(cur>b4?'+':'−')+Math.abs(cur-b4).toFixed(2)+' in 4 wks':'';return L.n+(ch?' · '+ch.replace(' in 4 wks',''):'');})())+'</div>'+spark(st)+'</button></div></section>'+
     '<section class="card today">'+card+'</section>'+instCard()+gsCard()+missedCard(w)+weekReview()+fuelCard()+readyCard(w,x)+
     '<section class="card"><div class="sec-h"><h3>Your week</h3><span>'+(sk>1?sk+'-week streak':'✓ = logged')+'</span></div>'+tl(w,0)+adh(w)+'</section>'+
     '<section class="card chart"><div class="sec-h"><h3>Strength vs miles</h3><span>8 weeks</span></div>'+chart()+'<div class="lg"><span><i style="background:var(--rose)"></i>Miles per week</span><span><i style="background:var(--red)"></i>Strength ratio (\u00d7 bodyweight)</span></div></section>';
@@ -569,7 +570,7 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
     w.forEach(function(x){if(x.run)goal+=x.run.mi;});
     var longest=wk.filter(function(r){return r.type==='long';}).reduce(function(a,r){return Math.max(a,r.mi);},0),lp0=sameP(),dl=lw.length?mi-lp0:null;
     var hero='<section class="card"><div class="sec-h"><span style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">'+MO[new Date(mon).getMonth()]+' '+new Date(mon).getDate()+' – '+MO[new Date(mon+6*DAY).getMonth()]+' '+new Date(mon+6*DAY).getDate()+'</span>'+(dl!==null?'<span class="chip">'+(dl>=0?'+':'\u2212')+Math.abs(dl).toFixed(1)+' mi vs last week</span>':'')+'</div>'+
-      '<div class="bigrow"><b>'+mi.toFixed(1)+'</b><u>mi'+(goal?' of '+goal:'')+'</u></div>'+(goal?'<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+goal+'" aria-valuenow="'+mi.toFixed(1)+'"><i style="width:'+Math.min(100,mi/goal*100)+'%"></i></div>':'')+
+      '<div class="bigrow"><b>'+mi.toFixed(1)+'</b><u>mi'+(goal?' of '+goal:'')+'</u></div>'+(goal?'<div class="prog" role="progressbar" aria-label="Weekly miles" aria-valuemin="0" aria-valuemax="'+goal+'" aria-valuenow="'+mi.toFixed(1)+'"><i style="width:'+Math.min(100,mi/goal*100)+'%"></i></div>':'')+
       pfNote()+'<div class="mini"><div><small>Runs</small><b>'+wk.length+'</b></div><div><small>Long run</small><b>'+(longest?longest.toFixed(1)+' mi':'\u2014')+'</b></div><div><small>Avg pace</small><b>'+(mi?pace(sec/mi):'\u2014')+'</b></div></div></section>';
     var x=w[ti],pr=null,pi=-1;
     for(var k=0;k<7;k++){var jj=(ti+k)%7;if(w[jj].run&&!(loggedRun(jj)&&k===0)){pr=w[jj].run;pi=jj;break;}}
@@ -595,7 +596,7 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
   function qs(){Q('qs').innerHTML=QS.map(function(q){return '<div class="q"><span class="eyebrow">'+q[1]+'</span><div class="seg">'+q[2].map(function(o){return '<button data-k="'+q[0]+'" data-val="'+o[0]+'" class="'+(String(P[q[0]])===String(o[0])?'on':'')+'">'+o[1]+'</button>';}).join('')+'</div></div>';}).join('');
     Q('demoB').textContent=S.demo?'On: 8 weeks of sample runs and lifts':'Off: show only what I log';Q('demoB').className=S.demo?'on':'';}
   function render(){PF=calcF();Q('app').className='app'+(V==='lift'?' dk':'');Q('app').innerHTML=fixHTML(V==='home'?home():V==='lift'?lift():V==='run'?run():V==='meals'?meals():you());
-    document.querySelectorAll('.nav button').forEach(function(b){b.className=b.dataset.v===V?'on':'';});afterRender();try{navInd();tweenNums();}catch(e){}}
+    document.querySelectorAll('.nav button').forEach(function(b){b.className=b.dataset.v===V?'on':'';});afterRender();try{navInd();tweenNums();fixHeads(Q('app'));}catch(e){}}
   function rtype(){Q('rtype').innerHTML=['easy','tempo','speed','long'].map(function(t){return '<button data-act="rt" data-t="'+t+'" class="'+(RT===t?'on':'')+'">'+t.charAt(0).toUpperCase()+t.slice(1)+'</button>';}).join('');}
   function openRun(){var pr=build().w[ti].run;RT=pr?gt(pr.t):'easy';Q('rmi').value=pr?pr.mi:'';Q('rt').value='';Q('re').value=5;Q('reff').textContent=5;Q('rerr').textContent='';rtype();Q('rsheet').hidden=false;}
   function openLog(d){
@@ -664,7 +665,7 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
   window.addEventListener('resize',navInd);
   /* sheets: stagger on open + drag to dismiss */
   (function(){var ids=['msheet','psheet','rsheet'];function sh(el){return el.querySelector('.sh')||el.firstElementChild;}
-    var mo=new MutationObserver(function(ms){ms.forEach(function(m){var el=m.target;if(!el.hidden){var s2=sh(el);if(s2){s2.style.transform='';s2.classList.remove('st');void s2.offsetWidth;s2.classList.add('st');setTimeout(function(){s2.classList.remove('st');},700);}}});});
+    var mo=new MutationObserver(function(ms){ms.forEach(function(m){var el=m.target;if(!el.hidden){var s2=sh(el);if(s2){s2.style.transform='';s2.classList.remove('stg');void s2.offsetWidth;s2.classList.add('stg');setTimeout(function(){s2.classList.remove('stg');},700);}}});});
     function init(){ids.forEach(function(id){var el=Q(id);if(!el)return;mo.observe(el,{attributes:true,attributeFilter:['hidden']});var s2=sh(el);if(!s2)return;var y0=null,dy=0,t0=0,drag=false;
       s2.addEventListener('touchstart',function(e){if(s2.scrollTop>0)return;var tg=e.target;if(tg.closest('input,textarea,select,[contenteditable]'))return;y0=e.touches[0].clientY;dy=0;t0=Date.now();drag=false;},{passive:true});
       s2.addEventListener('touchmove',function(e){if(y0===null)return;dy=e.touches[0].clientY-y0;if(dy>6){drag=true;s2.style.transition='none';s2.style.transform='translateY('+Math.max(0,dy)+'px)';}},{passive:true});
@@ -1511,8 +1512,8 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
   async function aiProvider(){if(window.APOLLO_AI)return window.APOLLO_AI;return window.claude?await window.claude.use('sample'):null;}
   function consentView(){
     Q('ob').innerHTML='<div class="in"><div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:20px;margin-bottom:22px"><span class="cm" style="--s:64px">C</span><span class="wm">Cortona</span></div><h1 style="font-size:32px">Train smart, stay safe</h1>'+
-    '<div class="card ys">'+[['Not medical advice','Plans and estimates can be wrong'],['Check with a doctor','If you have a condition or are pregnant'],['Stop if something feels wrong','Chest pain, dizziness or sharp pain'],['Private by default','No account. Nothing sold, no ads']].map(function(r){return '<div class="yi" style="display:block;padding:10px 0"><b>'+r[0]+'</b><small style="display:block;color:var(--muted);font-size:13px;margin-top:2px">'+r[1]+'</small></div>';}).join('')+'</div>'+
-    '<button class="btn red w" data-act="consent">I understand and agree</button></div>';
+    '<div class="card ys">'+[['Not medical advice','Plans and estimates can be wrong'],['Check with a doctor','If you have a condition or are pregnant'],['Stop if something feels wrong','Chest pain, dizziness or sharp pain'],['Private by default','No account. Nothing sold, no ads']].concat(window.APOLLO_BACKEND?[['Helps fix the beta','Sends usage and crash reports, not your name']]:[]).map(function(r){return '<div class="yi" style="display:block;padding:10px 0"><b>'+r[0]+'</b><small style="display:block;color:var(--muted);font-size:13px;margin-top:2px">'+r[1]+'</small></div>';}).join('')+'</div>'+
+    '<button class="btn red w" data-act="consent">I understand and agree</button><button class="link" data-act="privacy" style="display:block;margin:4px auto 0">Privacy &amp; terms</button></div>';
   }
   function aiSheet(){
     Q('mbody').innerHTML='<h3>Use AI for this?</h3><p class="sub">This feature sends some of your information to a third-party AI service.</p>'+
@@ -1564,7 +1565,7 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
       (window.APOLLO_SYNC?yrb('cloud','Cloud backup',CLAST?ago(CLAST):'On'):'')+
       yrb('ics','Add this week to calendar')+yrb('csv','Export CSV')+yrb('backup',window.APOLLO_SYNC?'Save backup file':'Back up')+yrb('restore',window.APOLLO_SYNC?'Restore from file':'Restore')+
       yrb('demo',S.demo?'Hide sample history':'Show sample history')+
-      yrb('privacy','Privacy &amp; safety')+
+      yrb('privacy','Privacy &amp; terms')+
       yrb('delask','Delete all data','',1)+
     '</section>'+
     '<p class="muted" style="font-size:12px;text-align:center;line-height:1.5;padding:4px 8px 8px">Not medical advice. Stop if you feel chest pain or dizziness.<br>Cortona · beta 0.9</p>';
@@ -1606,7 +1607,14 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
       window.APOLLO_SYNC.load(raw).then(function(d){var o=null;try{o=JSON.parse(d);}catch(e){}if(!o||!o.P||!o.S||!Array.isArray(o.S.runs)||!Array.isArray(o.S.sess)){t.disabled=false;toast('No backup found for that code.');return;}
         P=o.P;S=o.S;S.meals=S.meals||[];S.chk=S.chk||{};S.wts=S.wts||[];S.ov=S.ov||{};setTid(raw);TC=null;LG=null;try{localStorage.setItem(KEY,JSON.stringify({P:P,S:S}));}catch(e){}track('cloud_restore',{});Q('msheet').hidden=true;if(OB){Q('ob').hidden=true;OB=null;}render();toast('Restored.');},function(){t.disabled=false;toast('Couldn\u2019t reach the backup. Try again.');});}
     else if(a==='bfopen'){lsheet('<h3>Send feedback</h3><p class="sub">We add your screen and device. No meals, weights or names.</p><div class="seg" style="margin-top:10px">'+['Bug','Confusing','Idea'].map(function(x){return '<button data-act="bft" data-t="'+x+'" class="'+(BF.t===x?'on':'')+'">'+x+'</button>';}).join('')+'</div><textarea id="bftx" style="margin-top:10px" placeholder="What happened, and what did you expect?"></textarea><button class="btn ink w" style="margin-top:10px" data-act="bfcopy">'+(window.APOLLO_FEEDBACK?'Send':'Copy feedback report')+'</button><textarea id="bfout" hidden readonly style="margin-top:10px;font-size:12px"></textarea>');}
-    else if(a==='privacy'){lsheet('<h3>Privacy &amp; safety</h3><div class="ms"><b>Your data</b><small>'+(window.APOLLO_SYNC?'Saved on this device and backed up privately under your backup code. Only that code restores it.':'Saved only on this device.')+' No account, nothing sold, no ads. Meal photos aren’t kept. GPS is used only during a run.</small></div><div class="ms"><b>AI features</b><small>Photo calories, scans, weight coaching and weekly reviews use Claude Opus 5.5 by Anthropic. Only what a feature needs is sent, and you’re asked first.</small></div><div class="ms"><b>How targets work</b><small>Calories start from the Mifflin-St Jeor equation, plus your goal and that day\u2019s training. Once Cortona learns your maintenance from weigh-ins and logs, it adjusts daily. Protein 0.9\u20131 g per lb.</small></div><div class="ms"><b>Safety</b><small>General fitness guidance, not medical advice. Targets and macros are estimates. Stop and get help for chest pain, dizziness, fainting or sharp pain. Check with a doctor first if you have a health condition or are pregnant.</small></div>');}
+    else if(a==='privacy'){var BE=!!window.APOLLO_BACKEND;lsheet('<h3>Privacy &amp; terms</h3><p class="sub">Cortona beta · updated Dec 2026</p>'+
+      '<div class="ms"><b>Your data</b><small>Your plan, workouts, runs, meals and weigh-ins are stored on this phone. There\u2019s no account, nothing is sold and there are no ads.'+(window.APOLLO_SYNC?' Cloud backup saves a private copy under a random backup code. Delete all data removes it.':'')+'</small></div>'+
+      (BE?'<div class="ms"><b>What the beta sends</b><small>To fix problems during the beta, Cortona sends: app opens and tabs viewed; when you finish a workout, save a run, log a meal or weigh in (counts and workout names, not meal contents, weights or locations); crash reports; and any feedback you send, with your device type. It\u2019s linked to a random tester ID, not your name.</small></div>':'')+
+      '<div class="ms"><b>Location</b><small>Used only while you record a run. Routes stay with your run history.</small></div>'+
+      '<div class="ms"><b>AI features</b><small>Photo calories, scans, weight coaching and weekly reviews use Claude Opus 5.5 by Anthropic. Only what a feature needs is sent, and you\u2019re asked first. '+(BE?'Meal photos are stored privately so the AI can read them and aren\u2019t used for anything else. ':'')+'You can turn AI off in Settings.</small></div>'+
+      '<div class="ms"><b>How targets work</b><small>Calories start from the Mifflin-St Jeor equation, plus your goal and that day\u2019s training. Once Cortona learns your maintenance from weigh-ins and logs, it adjusts daily. Protein 0.9\u20131 g per lb.</small></div>'+
+      '<div class="ms"><b>Safety</b><small>General fitness guidance, not medical advice. Targets and macros are estimates. Stop and get help for chest pain, dizziness, fainting or sharp pain. Check with a doctor first if you have a health condition or injury, or are pregnant.</small></div>'+
+      '<div class="ms"><b>Beta terms</b><small>Cortona is beta software, provided as is. Features may change and data can be lost, so keep a backup. You train at your own risk. For adults 18 and over. Questions or requests: use Send feedback.</small></div>');}
     else if(a==='hxtog'){P.hx=P.hx===0?1:0;save();render();if(P.hx)HX('ok');}
     else if(a==='aitoggle'){if(P.ai){delete P.ai;save();render();toast('AI features are off.');}else needAI(null);}
     else if(a==='coach'){coach();}
@@ -1884,6 +1892,7 @@ button:active:not(:disabled){transform:scale(.95)}.nav button:active{transform:s
     Q('lgr').scrollTop=0;
   }
   var PS2=0;function persistSoon2(){clearTimeout(PS2);PS2=setTimeout(save,400);}
+  function fixHeads(r){if(!r)return;var pv=1;r.querySelectorAll('h1,h2,h3,h4,[role=heading]').forEach(function(h){var l=+(h.getAttribute('aria-level')||h.tagName.slice(1))||2;if(h.dataset.hl)l=+h.dataset.hl;else h.dataset.hl=l;if(l>pv+1){h.setAttribute('role','heading');h.setAttribute('aria-level',pv+1);l=pv+1;}else if(h.getAttribute('role')==='heading'&&/^H/.test(h.tagName)){h.removeAttribute('role');h.removeAttribute('aria-level');}pv=l;});}
   function clk(ms){return new Date(ms).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});}
   function fbDone(){Q('lgr').hidden=true;LG=null;FB=null;render();toast('Feedback saved. Your next sessions adapt to it.');}
 
