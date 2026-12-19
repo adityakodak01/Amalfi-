@@ -512,7 +512,7 @@ body:has(#rest:not([hidden])) #app{padding-bottom:250px}
   function nextLift(w){for(var k=0;k<7;k++){var j=(ti+k)%7;if(w[j].lift&&!(k===0&&loggedLift(j,w[j])))return j;}return -1;}
 
   /* ---------- shared views ---------- */
-  function head(eb,h){return '<header class="head"><div><span class="eyebrow">'+eb+'</span><h1>'+h+'</h1></div><button class="pf" data-act="profile">'+P.days+' lift'+(P.days===1?'':'s')+' · '+(isCd()?cdN()+' cardio':P.runs+' run'+(P.runs===1?'':'s'))+'</button></header>';}
+  function head(eb,h){return '<header class="head"><div>'+(eb?'<span class="eyebrow">'+eb+'</span>':'')+'<h1>'+h+'</h1></div><button class="pf" data-act="profile">'+P.days+' lift'+(P.days===1?'':'s')+' · '+(isCd()?cdN()+' cardio':P.runs+' run'+(P.runs===1?'':'s'))+'</button></header>';}
   function tl(w,bars){return '<div class="tl">'+w.map(function(x,i){var L=ld(x),ll=loggedLift(i,x),lr=loggedRun(i);
     return '<div class="col'+(i===ti?' t':'')+'"><small>'+DN[i]+'</small><span class="cell '+(x.lift?'l':'e')+(ll?' dn':'')+'">'+(x.lift?(ll?'\u2713':(x.lift.n.indexOf('+')>-1?'Upper':x.lift.n.split(' ')[0])):'')+'</span>'+(x.cardio&&!x.run?'<span class="cell r'+(loggedCd(i)?' dn':'')+'">'+(loggedCd(i)?'\u2713':x.cardio.m+'m')+'</span>':'<span class="cell '+(x.run?'r':'e')+(lr&&x.run?' dn':'')+'">'+(x.run?(lr?'\u2713':x.run.mi):'')+'</span>')+(bars?'<span class="bar-w"><i class="'+(L>=3?'hi':'')+'" style="height:'+(L/4*100)+'%"></i></span>':'')+'</div>';}).join('')+'</div>';}
   function legNote(w,i){var y=w[(i+6)%7],n=w[(i+1)%7],x=w[i];if(!x.run||x.run.t==='easy')return '';
@@ -585,7 +585,7 @@ body:has(#rest:not([hidden])) #app{padding-bottom:250px}
     if(x.hol)card=holTodayCard();
     var pl=0,dl=0;w.forEach(function(y,j){if(y.lift){pl++;if(loggedLift(j,y))dl++;}});
     var fresh=!runs().length&&!cdLog().length&&!sess().some(function(q){return q.id!=='lifttest';});
-    return head(phaseTxt(),g)+
+    return head('',g)+
     '<section class="hero"><div class="stats">'+(isCd()?(function(){var cb=cdBy(),cp=cdPlanMin(w);return '<button class="stat" data-v="run"><span class="k">Cardio</span><div class="v"><b>'+cb[7]+'</b><u>min</u></div><div class="d">'+(cp?'of '+cp+' min':'None planned')+'</div>'+spark(cb)+'</button>';})():'<button class="stat" data-v="run"><span class="k">Weekly miles</span><div class="v"><b>'+mi[7].toFixed(1)+'</b><u>mi</u></div><div class="d">'+(goal?'of '+goal+' mi':'No runs planned')+'</div>'+spark(mi)+'</button>')+
     '<button class="stat" data-v="lift"><span class="k">Strength ratio</span><div class="v"><b>'+(cur===null?'\u2014':cur.toFixed(2))+'</b><u>\u00d7 BW</u></div><div class="d">'+(cur===null?'Log a push, pull or legs lift':(function(){var L=lvlOf(cur),b4=st[3]!==null?st[3]:st.filter(function(v){return v!==null;})[0],ch=b4!==undefined&&b4!==null&&b4!==cur?(cur>b4?'+':'−')+Math.abs(cur-b4).toFixed(2)+' in 4 wks':'';return L.n+(ch?' · '+ch.replace(' in 4 wks',''):'');})())+'</div>'+spark(st)+'</button></div></section>'+
     '<section class="card today">'+card+'</section>'+instCard()+holBanner()+gsCard()+missedCard(w)+weekReview()+fuelCard()+readyCard(w,x)+(fresh?'':balanceCard(w))+
