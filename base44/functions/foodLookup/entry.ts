@@ -15,7 +15,7 @@ Deno.serve(async (req) => {
     const url = `https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=product_name,brands,serving_size,nutriments`;
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), 8000);
-    const res = await fetch(url, { signal: ctl.signal, headers: { "User-Agent": "Cortona/0.9 (beta; contact via app feedback)" } });
+    const res = await fetch(url, { signal: ctl.signal, headers: { "User-Agent": "Amalfi/1.0 (contact via app feedback)" } });
     clearTimeout(timer);
     if (!res.ok) return Response.json({ found: false });
 

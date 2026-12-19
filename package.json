@@ -1,5 +1,5 @@
 {
-  "name": "cortona",
+  "name": "amalfi",
   "private": true,
   "version": "0.9.3",
   "type": "module",
@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "setup": "npx -y base44@latest login && npx -y base44@latest link --create --name \"Cortona\" --description \"Lift, run and fuel on one plan\" && npx -y base44@latest deploy --build -y",
+    "setup": "npx -y base44@latest login && npx -y base44@latest link --create --name \"Amalfi\" --description \"Lift, run and fuel on one plan\" && npx -y base44@latest deploy --build -y",
     "ship": "npx -y base44@latest deploy --build -y"
   },
   "dependencies": {

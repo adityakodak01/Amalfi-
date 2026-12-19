@@ -1,4 +1,4 @@
-# Cortona
+# Amalfi
 
 Hybrid lifting, running and nutrition coach. This repo is a complete Base44 project:
 the app, its AI backend and its data models.
@@ -15,7 +15,7 @@ bash scripts/setup.sh
 That script:
 1. installs packages
 2. signs you in to Base44 (opens your browser)
-3. creates a new Base44 app called **Cortona** and links this folder to it
+3. creates a new Base44 app called **Amalfi** and links this folder to it
 4. deploys the data models, the backend functions and the site
 
 Then open the app with `npx base44@latest site open`, or find it on your Base44 dashboard.
@@ -58,7 +58,7 @@ The branch must be named `main`. Once GitHub is connected, publish from Base44 r
   changes) under an anonymous 32-character backup code. You → Cloud backup shows the code; a new
   phone can restore it from the first onboarding screen ("Have a backup code?").
 - **Usage events and crashes** are sent anonymously in batches, so you can see what testers do.
-- **Install:** on iPhone, Home shows "Add Cortona to your Home Screen". Installed, it opens full
+- **Install:** on iPhone, Home shows "Add Amalfi to your Home Screen". Installed, it opens full
   screen, and Safari won't clear its storage after 7 days without a visit.
 - **AI features** go through the `apolloAI` backend function. Photos are uploaded to private
   storage with a 10-minute link, then sent to the model. Uses Base44 integration credits.
